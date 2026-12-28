@@ -35,7 +35,7 @@ constexpr int8_t sdD0 = 13;
 constexpr int8_t speakerBclk = 42;
 constexpr int8_t speakerLrclk = 2;
 constexpr int8_t speakerData = 41;
-} // namespace BoardPins
+}
 
 namespace {
 constexpr uint8_t touchAddress = 0x3B;
@@ -169,8 +169,7 @@ lv_obj_t *createLabel(lv_obj_t *parent, int x, int y, int width, int height, con
   return label;
 }
 
-lv_obj_t *createButton(lv_obj_t *parent, int x, int y, int width, int height, const char *text,
-                       lv_event_cb_t callback) {
+lv_obj_t *createButton(lv_obj_t *parent, int x, int y, int width, int height, const char *text, lv_event_cb_t callback) {
   lv_obj_t *button = lv_button_create(parent);
   lv_obj_set_pos(button, x, y);
   lv_obj_set_size(button, width, height);
@@ -211,8 +210,7 @@ void showCredentialsScreen(lv_event_t *event) {
 
   strncpy(selectedSsid, ssid, sizeof(selectedSsid) - 1);
   selectedSsid[sizeof(selectedSsid) - 1] = '\0';
-  lv_label_set_text(credentialsStatusLabel,
-                    "Password is masked; LVGL briefly reveals the newest character.");
+  lv_label_set_text(credentialsStatusLabel, "Password is masked; LVGL briefly reveals the newest character.");
   lv_textarea_set_text(passwordField, "");
   lv_label_set_text_fmt(selectedNetworkLabel, "Network: %s", selectedSsid);
   lv_screen_load(credentialsScreen);
@@ -224,13 +222,10 @@ void connectSelectedWifi(lv_event_t *) {
 
 void enableBlePairing(lv_event_t *) {
   if (!startBlePairing()) {
-    setStatus(wifiStatusLabel, bleClientConnected
-                                   ? "A Bluetooth client is already connected."
-                                   : "Bluetooth could not start. Check the serial status.");
+    setStatus(wifiStatusLabel, bleClientConnected ? "A Bluetooth client is already connected." : "Bluetooth could not start. Check the serial status.");
     return;
   }
-  lv_label_set_text_fmt(pairingPasskeyLabel, "Code: %06lu",
-                        static_cast<unsigned long>(blePairingPasskey));
+  lv_label_set_text_fmt(pairingPasskeyLabel, "Code: %06lu", static_cast<unsigned long>(blePairingPasskey));
   setStatus(pairingStatusLabel, "Read Device Information in a GATT client; enter this code when prompted.");
   lv_screen_load(pairingScreen);
 }
@@ -301,9 +296,7 @@ void addScannedNetworks(int16_t count) {
 
 bool initializeUi() {
   lv_init();
-  displayFrame = static_cast<uint16_t *>(
-      heap_caps_calloc(screenWidth * screenHeight, sizeof(uint16_t),
-                       MALLOC_CAP_SPIRAM | MALLOC_CAP_8BIT));
+  displayFrame = static_cast<uint16_t *>(heap_caps_calloc(screenWidth * screenHeight, sizeof(uint16_t), MALLOC_CAP_SPIRAM | MALLOC_CAP_8BIT));
   if (displayFrame == nullptr) {
     Serial.println("Display framebuffer allocation failed; enable OPI PSRAM.");
     return false;
@@ -327,8 +320,7 @@ bool initializeUi() {
   }
   lv_display_set_color_format(lvDisplay, LV_COLOR_FORMAT_RGB565);
   lv_display_set_flush_cb(lvDisplay, displayFlush);
-  lv_display_set_buffers(
-      lvDisplay, drawBuffer, nullptr, bufferBytes, LV_DISPLAY_RENDER_MODE_PARTIAL);
+  lv_display_set_buffers(lvDisplay, drawBuffer, nullptr, bufferBytes, LV_DISPLAY_RENDER_MODE_PARTIAL);
 
   touchInput = lv_indev_create();
   if (touchInput == nullptr) {
@@ -380,11 +372,9 @@ bool initializeUi() {
   createLabel(pairingScreen, 8, 54, 464, 30, "Secure Bluetooth pairing");
   pairingPasskeyLabel = createLabel(pairingScreen, 8, 100, 464, 40, "Code: ------");
   lv_obj_set_style_text_align(pairingPasskeyLabel, LV_TEXT_ALIGN_CENTER, 0);
-  pairingStatusLabel = createLabel(pairingScreen, 12, 155, 456, 58,
-                                   "Connect with a GATT client and read Device Information (0x180A) to trigger pairing.");
+  pairingStatusLabel = createLabel(pairingScreen, 12, 155, 456, 58, "Connect with a GATT client and read Device Information (0x180A) to trigger pairing.");
   lv_obj_set_style_text_align(pairingStatusLabel, LV_TEXT_ALIGN_CENTER, 0);
-  pairingTimerLabel = createLabel(pairingScreen, 12, 245, 456, 58,
-                                  "Pairing closes after 2 minutes. No Wi-Fi credentials or control commands are shared.");
+  pairingTimerLabel = createLabel(pairingScreen, 12, 245, 456, 58, "Pairing closes after 2 minutes. No Wi-Fi credentials or control commands are shared.");
 
   lv_screen_load(wifiScreen);
   lastLvTick = millis();
@@ -430,28 +420,13 @@ bool readTouch(uint16_t &x, uint16_t &y) {
 }
 
 bool initializeDisplay() {
-  Arduino_DataBus *qspi = new Arduino_ESP32QSPI(
-      BoardPins::lcdCs,
-      BoardPins::lcdSck,
-      BoardPins::lcdD0,
-      BoardPins::lcdD1,
-      BoardPins::lcdD2,
-      BoardPins::lcdD3);
+  Arduino_DataBus *qspi = new Arduino_ESP32QSPI(BoardPins::lcdCs, BoardPins::lcdSck, BoardPins::lcdD0, BoardPins::lcdD1, BoardPins::lcdD2, BoardPins::lcdD3);
   if (qspi == nullptr) {
     Serial.println("Display bus allocation failed.");
     return false;
   }
 
-  Arduino_GFX *panel = new Arduino_AXS15231B(
-      qspi,
-      GFX_NOT_DEFINED,
-      0,
-      false,
-      panelWidth,
-      panelHeight,
-      0, 0, 0, 0,
-      axs15231b_320480_type1_init_operations,
-      sizeof(axs15231b_320480_type1_init_operations));
+  Arduino_GFX *panel = new Arduino_AXS15231B(qspi, GFX_NOT_DEFINED, 0, false, panelWidth, panelHeight, 0, 0, 0, 0, axs15231b_320480_type1_init_operations, sizeof(axs15231b_320480_type1_init_operations));
   if (panel == nullptr) {
     Serial.println("Display panel allocation failed.");
     delete qspi;
@@ -480,8 +455,7 @@ bool initializeTouch() {
 
   Wire.beginTransmission(touchAddress);
   const bool present = Wire.endTransmission() == 0;
-  Serial.println(present ? "Touch controller found at 0x3B."
-                         : "Touch controller not found at 0x3B.");
+  Serial.println(present ? "Touch controller found at 0x3B." : "Touch controller not found at 0x3B.");
   return present;
 }
 
@@ -495,16 +469,14 @@ bool initializeSdCard() {
     return false;
   }
 
-  Serial.printf("TF card mounted (%.2f MiB).\n",
-                static_cast<double>(SD_MMC.cardSize()) / (1024.0 * 1024.0));
+  Serial.printf("TF card mounted (%.2f MiB).\n", static_cast<double>(SD_MMC.cardSize()) / (1024.0 * 1024.0));
   return true;
 }
 
 float readBatteryVoltage() {
   // The schematic shows a 33k:100k divider from battery positive to GPIO5.
   constexpr float dividerRatio = (33.0f + 100.0f) / 100.0f;
-  return (static_cast<float>(analogReadMilliVolts(BoardPins::batterySense)) / 1000.0f) *
-         dividerRatio;
+  return (static_cast<float>(analogReadMilliVolts(BoardPins::batterySense)) / 1000.0f) * dividerRatio;
 }
 
 void printSdRoot() {
@@ -556,8 +528,7 @@ void startWebServer() {
   });
   webServer.begin();
   webServerReady = true;
-  Serial.printf("Read-only status server: http://%s/status\n",
-                WiFi.localIP().toString().c_str());
+  Serial.printf("Read-only status server: http://%s/status\n", WiFi.localIP().toString().c_str());
 }
 
 void initializeWifi() {
@@ -576,10 +547,7 @@ void initializeWifi() {
   }
 
   WifiCredentialRecord savedCredentials = {};
-  if (wifiPreferences.getBytes("credentials", &savedCredentials, sizeof(savedCredentials)) !=
-          sizeof(savedCredentials) ||
-      savedCredentials.ssid[0] == '\0' ||
-      memchr(savedCredentials.ssid, '\0', sizeof(savedCredentials.ssid)) == nullptr ||
+  if (wifiPreferences.getBytes("credentials", &savedCredentials, sizeof(savedCredentials)) != sizeof(savedCredentials) || savedCredentials.ssid[0] == '\0' || memchr(savedCredentials.ssid, '\0', sizeof(savedCredentials.ssid)) == nullptr ||
       memchr(savedCredentials.password, '\0', sizeof(savedCredentials.password)) == nullptr) {
     Serial.println("Saved Wi-Fi settings could not be read.");
     setStatus(wifiStatusLabel, "Saved settings are unreadable. Scan to set up Wi-Fi again.");
@@ -602,8 +570,7 @@ void beginWifiConnection() {
   const char *password = lv_textarea_get_text(passwordField);
   const size_t ssidLength = strnlen(selectedSsid, sizeof(selectedSsid));
   const size_t passwordLength = strnlen(password, wifiPasswordMaxLength + 1);
-  if (ssidLength == 0 || ssidLength > wifiSsidMaxLength ||
-      passwordLength > wifiPasswordMaxLength) {
+  if (ssidLength == 0 || ssidLength > wifiSsidMaxLength || passwordLength > wifiPasswordMaxLength) {
     setStatus(credentialsStatusLabel, "Network or password length is not supported.");
     return;
   }
@@ -655,10 +622,7 @@ void serviceWifiProvisioning() {
     wifiConnectActive = false;
     wifiConnectIsManual = false;
     if (manualConnection) {
-      const bool saved = wifiStoreReady &&
-                         wifiPreferences.putBytes(
-                             "credentials", &pendingWifiCredentials,
-                             sizeof(pendingWifiCredentials)) == sizeof(pendingWifiCredentials);
+      const bool saved = wifiStoreReady && wifiPreferences.putBytes("credentials", &pendingWifiCredentials, sizeof(pendingWifiCredentials)) == sizeof(pendingWifiCredentials);
       if (saved) {
         wifiConfigured = true;
         setStatus(credentialsStatusLabel, "Connected. Wi-Fi settings saved for future boots.");
@@ -694,10 +658,7 @@ bool startSpeakerTest() {
   }
 
   audioOut.setPins(BoardPins::speakerBclk, BoardPins::speakerLrclk, BoardPins::speakerData);
-  if (!audioOut.begin(I2S_MODE_STD,
-                      audioSampleRate,
-                      I2S_DATA_BIT_WIDTH_16BIT,
-                      I2S_SLOT_MODE_STEREO)) {
+  if (!audioOut.begin(I2S_MODE_STD, audioSampleRate, I2S_DATA_BIT_WIDTH_16BIT, I2S_SLOT_MODE_STEREO)) {
     Serial.println("I2S initialization failed; speaker output remains disabled.");
     return false;
   }
@@ -724,8 +685,7 @@ void serviceSpeakerTest() {
   }
 
   int16_t samples[audioFramesPerBlock * 2];
-  const float phaseStep = twoPi * speakerTestFrequencyHz /
-                          static_cast<float>(audioSampleRate);
+  const float phaseStep = twoPi * speakerTestFrequencyHz / static_cast<float>(audioSampleRate);
 
   for (size_t frame = 0; frame < audioFramesPerBlock; ++frame) {
     const int16_t sample = static_cast<int16_t>(sinf(audioPhase) * speakerTestAmplitude);
@@ -738,15 +698,14 @@ void serviceSpeakerTest() {
   }
 
   const size_t expectedBytes = sizeof(samples);
-  const size_t written = audioOut.write(
-      reinterpret_cast<const uint8_t *>(samples), expectedBytes);
+  const size_t written = audioOut.write(reinterpret_cast<const uint8_t *>(samples), expectedBytes);
   if (written != expectedBytes) {
     Serial.println("Short I2S write; stopping speaker test.");
     stopSpeakerTest();
   }
 }
 
-class SecurePairingCallbacks : public NimBLEServerCallbacks {
+class SecurePairingCallbacks: public NimBLEServerCallbacks {
 public:
   void onConnect(NimBLEServer *, NimBLEConnInfo &) override {
     bleClientConnected = true;
@@ -762,8 +721,7 @@ public:
   }
 
   void onAuthenticationComplete(NimBLEConnInfo &connection) override {
-    bleAuthResultSuccess =
-        connection.isEncrypted() && connection.isAuthenticated() && connection.isBonded();
+    bleAuthResultSuccess = connection.isEncrypted() && connection.isAuthenticated() && connection.isBonded();
     bleAuthResultPending = true;
   }
 };
@@ -792,8 +750,7 @@ bool initializeBleServer() {
     Serial.println("BLE Device Information service creation failed.");
     return false;
   }
-  constexpr uint32_t secureRead =
-      NIMBLE_PROPERTY::READ | NIMBLE_PROPERTY::READ_ENC | NIMBLE_PROPERTY::READ_AUTHEN;
+  constexpr uint32_t secureRead = NIMBLE_PROPERTY::READ | NIMBLE_PROPERTY::READ_ENC | NIMBLE_PROPERTY::READ_AUTHEN;
   NimBLECharacteristic *manufacturer = deviceInfo->createCharacteristic("2A29", secureRead);
   NimBLECharacteristic *model = deviceInfo->createCharacteristic("2A24", secureRead);
   NimBLECharacteristic *firmware = deviceInfo->createCharacteristic("2A26", secureRead);
@@ -867,8 +824,7 @@ void serviceBlePairing() {
 
   if (bleRestartAdvertising) {
     bleRestartAdvertising = false;
-    if (blePairingWindowActive && !bleClientConnected &&
-        static_cast<int32_t>(millis() - blePairingDeadline) < 0) {
+    if (blePairingWindowActive && !bleClientConnected && static_cast<int32_t>(millis() - blePairingDeadline) < 0) {
       bleAdvertising->start();
     }
   }
@@ -878,8 +834,7 @@ void serviceBlePairing() {
     if (remainingMs <= 0) {
       stopBlePairing("Pairing window expired.");
     } else {
-      lv_label_set_text_fmt(pairingTimerLabel, "Pairing window: %lu seconds remaining.",
-                            static_cast<unsigned long>((remainingMs + 999) / 1000));
+      lv_label_set_text_fmt(pairingTimerLabel, "Pairing window: %lu seconds remaining.", static_cast<unsigned long>((remainingMs + 999) / 1000));
     }
   }
 }
@@ -958,7 +913,7 @@ void serviceWifi() {
     WiFi.reconnect();
   }
 }
-} // namespace
+}
 
 void setup() {
   Serial.begin(115200);
