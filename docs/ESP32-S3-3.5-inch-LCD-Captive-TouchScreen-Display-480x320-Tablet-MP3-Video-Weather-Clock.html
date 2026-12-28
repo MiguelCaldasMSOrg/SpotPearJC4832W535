@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <!-- <meta name="viewport" content="width=1920px, user-scalable=no"> -->
+    <!--<meta name="viewport" content="width=device-width, initial-scale=1.0,minimum-scale=1.0,maximum-scale=1.0, user-scalable=no">-->
+    <title>ESP32 S3 3.5 inch LCD Development Board 480x320 Display Capacitive TouchScreen Tablet /MP3 /Video /Clock LVGL For Arduino</title>
+    <meta name="keywords" content="ESP32 S3 3.5 inch LCD 480x320 Display Capacitive TouchScreen Tablet MP3 Video Player Weather Clock Ornament JC3248W535 SpotPear LVGL">
+    <meta name="description" content="ESP32 S3 3.5 inch LCD Development Board 480x320 Display Capacitive TouchScreen Tablet /MP3 /Video Player /Weather Clock Ornament
+JC4832W535 motherboard introduction
+ESP32= MCU+ WiFi+ Bluetooth
+JC4832W535 development board is based on ESP32-S3 controller, dual-core CPU, clock frequency up to 240MHZ,integrates
+awealth of resource peripherals, high-speed
+SDIOSPl.UART and other functions, supports auto-matic download
+">
+
+    <link rel="shortcut icon" href="https://cdn-static.spotpear.com/uploads/picture/web/spotpear-logo-2.png" />
+    <link rel="bookmark" href="https://cdn-static.spotpear.com/uploads/picture/web/spotpear-logo-2.png" />
+
+    <!-- <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Noto+Sans+SC:100,300,400,500,700,900"> -->
+    <link rel="stylesheet" href="https://static.spotpear.com/static/index/css/reset.css">
+    <link rel="stylesheet" href="https://static.spotpear.com/static/index/css/iconfont.css?v=20230326">
+    <link rel="stylesheet" href="https://static.spotpear.com/static/index/js/layui/css/layui.css">
+    <link rel="stylesheet" href="https://static.spotpear.com/static/index/css/swiper.css">
+    <link rel="stylesheet" href="https://static.spotpear.com/static/index/css/animate.min.css">
+    <link rel="stylesheet" href="https://static.spotpear.com/static/index/css/common.css?v=2020">
+    
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CJKW0XKGBE"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-CJKW0XKGBE');
+</script>
+    <script type="text/javascript" src="https://static.spotpear.com/static/index/js/vue@2.js"></script>
+
+<link rel="stylesheet" href="https://static.spotpear.com/static/index/css/index.css?v=2024-7-25">
+<style type="text/css">
+    .tag {
+        display:block;
+		height:28px;
+		padding:0 10px;
+		float:left;
+		margin-right:6px;
+		margin-top:3px;
+		font:14px/28px 'microsoft yahei';
+		background-color:#E8E8E8;
+		color:#666;
+		border-radius:4px;
+		transition-duration:0.2s;
+    }
+    .tag_label {
+        display:block;
+		height:28px;
+		padding:0 10px;
+		float:left;
+		margin-right:6px;
+		margin-top:3px;
+		font:14px/28px 'microsoft yahei';
+		background-color:#E8E8E8;
+		color:#666;
+		border-radius:4px;
+		transition-duration:0.2s;
+    }
+    .msg-info {
+        position: fixed;
+        top: 0;
+        left: 50%;
+        border-radius: 3px;
+        width: 300px;
+        margin: 100px 0 0 -150px;
+        z-index: 999999;
+        padding: 10px;
+        text-align: center;
+        background: #f0f9eb;
+        border: 1px solid #e1f3d8;
+        color: #67c23a;
+    }
+
+    .msg-error {
+        background: #ffdfdf;
+        border: 1px solid #ffdfdf;
+        color: red;
+    }
+
+    .msg-info p {
+        font-size: 15px;
+    }
+    .product_detail_right_ask a {
+        position: relative;
+        height: 48px;
+        line-height: 48px;
+        width: 150px;
+        text-align: center;
+        /* text-indent: 35px; */
+        display: inline-block;
+        background-color: #fb921c;
+        vertical-align: top;
+        color: #fff;
+        margin-right: 10px;
+        font-size: 18px;
+    }
+    .product_detail_right_ask a:hover {
+        color: #fff;
+    }
+</style>
+</head>
+
+
+
+<body>
+
+    <div class="container">
+
+        <div class="header_con">
+            <div class="header_div">
+                <div class="welcome user_link fl">
+
+                </div>
+                <div class="fr">
+                    <div class="login_info fl">
+                        <a href="/index/forum/index.html">Forum</a>
+                        <span style="margin: 10px;">|</span>
+                    </div>
+                    
+                                        <div class="login_btn fl">
+                                                <a href="/index/auth/login.html?next=/shop/ESP32-S3-3.5-inch-LCD-Captive-TouchScreen-Display-480x320-Tablet-MP3-Video-Weather-Clock.html">Sign in</a>
+                                                <span>|</span>
+                                                <a href="/index/auth/login.html?type=register&next=/shop/ESP32-S3-3.5-inch-LCD-Captive-TouchScreen-Display-480x320-Tablet-MP3-Video-Weather-Clock.html">Register</a>
+                                            </div>
+                                        <div class="user_link fl">
+                        <span>|</span>
+                                                <a href="/index/auth/login.html?next=/shop/ESP32-S3-3.5-inch-LCD-Captive-TouchScreen-Display-480x320-Tablet-MP3-Video-Weather-Clock.html" onclick="return is_login_link(this)">Account</a>
+                                                <span>|</span>
+                                                <a href="/index/auth/login.html?next=/shop/ESP32-S3-3.5-inch-LCD-Captive-TouchScreen-Display-480x320-Tablet-MP3-Video-Weather-Clock.html" onclick="return is_login_link(this)">My Orders</a>
+                                                <div class="cart_nav_box">
+                            <a href="/index/pay/cart.html" class="cart_nav_link">Cart(<em class="cart-num">0</em>)</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="header" style="display:flex">
+
+            <div class="header_body">
+
+                <div class="left">
+
+                    <a href="/">
+
+                        <img src="https://cdn-static.spotpear.com/uploads/picture/web/spotpear-logo-2.png" alt="">
+
+                        <span>Spotpear</span>
+
+                    </a>
+
+                </div>
+
+                <div class="right">
+
+                    <ul class="father">
+
+                        <!-- class='active' -->
+
+                        
+                        <li >
+
+                            <a href="/index/product/new.html" >NEW</a>
+
+                            <ul class="child">
+
+                                
+                            </ul>
+
+                        </li>
+
+                        
+                        <li class="active" >
+
+                            <a href="/index/product/index.html" >PRODUCTS</a>
+
+                            <ul class="child">
+
+                                
+                            </ul>
+
+                        </li>
+
+                        
+                        <li >
+
+                            <a href="/index/study/index.html" >ARTICLES</a>
+
+                            <ul class="child">
+
+                                
+                            </ul>
+
+                        </li>
+
+                        
+                        <li >
+
+                            <a href="/index/about_us/index.html" >ABOUT US</a>
+
+                            <ul class="child">
+
+                                
+                            </ul>
+
+                        </li>
+
+                        
+                        <li >
+
+                            <a href="/index/contact/index.html" >CONTACT US</a>
+
+                            <ul class="child">
+
+                                
+                            </ul>
+
+                        </li>
+
+                        
+                        <li >
+
+                            <a href="/index/pay/index.html" >SHOP</a>
+
+                            <ul class="child">
+
+                                
+                            </ul>
+
+                        </li>
+
+                                            </ul>
+	<style>
+	.search .sele{
+		border-radius: 0;
+  border: none;
+  border: 0;
+  outline: none;
+	}
+	</style>
+
+                    <form action="/index/search/index.html">
+					
+
+                        <div class="search">
+							<select class="sele" name="lx" >
+								<option value="0" >PRODUCTS</option>
+								<option value="1" >ARTICLES</option>
+                                <option value="2" >FORUM</option>
+							</select>
+
+      
+
+                            <input type="text" id="top_search" required name="keywords" value=""
+
+                                placeholder="">
+								
+							 <div class="search_btn" id="top_search_img">
+                            
+                                <img src="https://static.spotpear.com/static/index/img/search1.png" alt="">
+                            
+                            </div>
+
+                        </div>
+
+                    </form>
+
+                    <div class="mobile_nav">
+
+                        <img class="slideDown" src="https://static.spotpear.com/static/index/img/nav.png" alt="">
+
+                        <img class="close" src="https://static.spotpear.com/static/index/img/nav_close.png" alt="">
+
+                    </div>
+
+                </div>
+
+                <div class="mobile_banner_nav">
+
+                    <div class="mobile_banner_nav_shadow">
+
+                        <ul>
+
+                            
+                            <li >
+
+                                <a href="/index/product/new.html" >NEW</a>
+
+                                <ul class="child">
+
+                                    
+                                </ul>
+
+                            </li>
+
+                            
+                            <li class="active" >
+
+                                <a href="/index/product/index.html" >PRODUCTS</a>
+
+                                <ul class="child">
+
+                                    
+                                </ul>
+
+                            </li>
+
+                            
+                            <li >
+
+                                <a href="/index/study/index.html" >ARTICLES</a>
+
+                                <ul class="child">
+
+                                    
+                                </ul>
+
+                            </li>
+
+                            
+                            <li >
+
+                                <a href="/index/about_us/index.html" >ABOUT US</a>
+
+                                <ul class="child">
+
+                                    
+                                </ul>
+
+                            </li>
+
+                            
+                            <li >
+
+                                <a href="/index/contact/index.html" >CONTACT US</a>
+
+                                <ul class="child">
+
+                                    
+                                </ul>
+
+                            </li>
+
+                            
+                            <li >
+
+                                <a href="/index/pay/index.html" >SHOP</a>
+
+                                <ul class="child">
+
+                                    
+                                </ul>
+
+                            </li>
+
+                            
+                        </ul>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="fixed_right">
+
+            <ul>
+
+                <li class="service" attr-show='qq_list'>
+
+                    <a href="javasrcipt:;"><span class="iconfont icon-kefu"></span></a>
+
+                </li>
+
+                <li class="service" attr-show='phone_list'>
+
+                    <a href="javasrcipt:;"><span class="iconfont icon-dianhua"></span></a>
+
+                </li>
+
+                <li class="service" attr-show='email_list'>
+
+                    <a href="javasrcipt:;"><span class="iconfont icon-666666"></span></a>
+
+                </li>
+
+                <li class="service" attr-show='wx_list'>
+
+                    <a href="javasrcipt:;"><span class="iconfont icon-weixin"></span></a>
+
+                </li>
+
+                <li class="qr_code">
+
+                    <a href="javascript:;"><span class="iconfont icon-erweima"></span></a>
+
+                    <div id="qr_code_box">
+
+                        <img src="https://cdn-static.spotpear.com/uploads/picture/web/jishu.jpg" alt="">
+                                                <img src="https://cdn-static.spotpear.com/uploads/picture/web/dianhua111.jpg" alt="">
+                        
+                    </div>
+
+                </li>
+                <li class="service-gwc">
+                    <a href="/index/pay/cart.html"><span class="iconfont icon-gouwuche"></span><span  class="icon-text" style="margin-top: -10px; margin-left: 5px;">(<em class="cart-num">0</em>)</span> </a>
+                </li>
+                <li class="service-user">
+                                            <a href="/index/auth/login.html?next=/shop/ESP32-S3-3.5-inch-LCD-Captive-TouchScreen-Display-480x320-Tablet-MP3-Video-Weather-Clock.html"><span class="iconfont icon-user"></span><span class="icon-text">Account</span></a>
+                                        </li>
+                <li class="service-forum">
+                    <a href="/index/forum/index.html"><span class="iconfont icon-luntan"></span><span class="icon-text"><b>Forum</b></span></a>
+                </li>
+                <li class="go_top"><a href="#"><span class="iconfont icon-top"></span></a></li>
+
+            </ul>
+
+            <div class="fiexed_text">
+
+                <!-- QQ客服最多放12个 -->
+
+                <ul class="qq_list">
+
+                    
+                    <li><a href="javascript:;"><span class="iconfont icon-kefu"></span>sales/support</a>
+
+                        <p>Google Chat:---</p>
+
+                    </li>
+
+                    
+                </ul>
+
+                <!-- 电话最多放6个 -->
+
+                <ul class="phone_list">
+
+                    
+                    <li><a href="javascript:;"><span class="iconfont icon-dianhua"></span>sales</a>
+
+                        <p>+86-0755-88291180</p>
+
+                    </li>
+
+                    
+                </ul>
+
+                <!-- 邮箱最多放6个 -->
+
+                <ul class="email_list">
+
+                    
+                    <li><a target="_blank" href="mailto:sales@spotpear.com"><span
+
+                                class="iconfont icon-666666"></span>sales01</a>
+
+                        <p>sales@spotpear.com</p>
+
+                    </li>
+
+                    
+                    <li><a target="_blank" href="mailto:dragon_manager@163.com"><span
+
+                                class="iconfont icon-666666"></span>sales02</a>
+
+                        <p>dragon_manager@163.com</p>
+
+                    </li>
+
+                    
+                    <li><a target="_blank" href="mailto:tech-support@spotpear.com"><span
+
+                                class="iconfont icon-666666"></span>support</a>
+
+                        <p>tech-support@spotpear.com</p>
+
+                    </li>
+
+                    
+                    <li><a target="_blank" href="mailto:zhoujie@spotpear.com"><span
+
+                                class="iconfont icon-666666"></span>CEO-Complaints</a>
+
+                        <p>zhoujie@spotpear.com</p>
+
+                    </li>
+
+                    
+                </ul>
+
+                <!-- 微信最多放6个 -->
+
+                <ul class="wx_list">
+
+                    
+                    <li><a href="javascript:;"><span class="iconfont icon-weixin"></span>Only Tech-Support</a>
+
+                        <p>WhatsApp:13246739196</p>
+
+                    </li>
+
+                    
+                    <li><a href="javascript:;"><span class="iconfont icon-weixin"></span>Purchase/Shipping/Refund</a>
+
+                        <p>WhatsApp:13424403025</p>
+
+                    </li>
+
+                    
+                </ul>
+
+            </div>
+
+        </div>
+
+<div class="product_detail">
+    <div class="product_detail_top">
+        <div class="product_detail_nav">
+
+            <ul>
+                <li><a target="_blank" href="/">HOME</a></li>
+                <li>></li>
+                <li><a target="_blank" href="/index/product/index.html">PRODUCTS</a></li>
+                                <li>></li>
+                <li><a target="_blank" href="/category/ESP32 Series.html">ESP32 Series</a></li>
+                                <li>></li>
+                <li><a target="_blank" href="/category/ESP32-Board-Display.html">Display</a></li>
+                                <li>></li>
+                <li class="active more"><a target="_blank" href="/category/ESP32-Board-ESP32S3-Display.html">ESP32S3-Display</a></a>
+                </li>
+                            </ul>
+
+        </div>
+        <div class="product_detail_top_box">
+            <div class="product_detail_top_left">
+                <div class="swiper-container gallery-top">
+                    <div class="swiper-wrapper">
+                                                <div class="swiper-slide swiper-no-swiping" data-src='https://cdn-static.spotpear.com/uploads/picture/product/esp32/JC3248W535/JC3248W535-01-1.jpg'
+                            style="background-image:url(https://cdn-static.spotpear.com/uploads/picture/product/esp32/JC3248W535/JC3248W535-01-1.jpg)">
+                            <!-- <div class="magnify"
+                                style="position:absolute;left: 0;top: 0;width: 800px;height: 800px;background-size: cover;background-image:url(https://cdn-static.spotpear.com/uploads/picture/product/esp32/JC3248W535/JC3248W535-01-1.jpg)">
+                            </div> -->
+
+                            <div class="magnify">
+                                <img src="https://cdn-static.spotpear.com/uploads/picture/product/esp32/JC3248W535/JC3248W535-01-1.jpg" alt="ESP32 S3 3.5 inch LCD Development Board 480x320 Display Capacitive TouchScreen Tablet /MP3 Video /Clock LVGL For Arduino">
+                            </div>
+
+                        </div>
+                                                <div class="swiper-slide swiper-no-swiping" data-src='https://cdn-static.spotpear.com/uploads/picture/product/esp32/JC3248W535/JC3248W535-02-1.jpg'
+                            style="background-image:url(https://cdn-static.spotpear.com/uploads/picture/product/esp32/JC3248W535/JC3248W535-02-1.jpg)">
+                            <!-- <div class="magnify"
+                                style="position:absolute;left: 0;top: 0;width: 800px;height: 800px;background-size: cover;background-image:url(https://cdn-static.spotpear.com/uploads/picture/product/esp32/JC3248W535/JC3248W535-02-1.jpg)">
+                            </div> -->
+
+                            <div class="magnify">
+                                <img src="https://cdn-static.spotpear.com/uploads/picture/product/esp32/JC3248W535/JC3248W535-02-1.jpg" alt="ESP32 S3 3.5 inch LCD Development Board 480x320 Display Capacitive TouchScreen Tablet /MP3 Video /Clock LVGL For Arduino">
+                            </div>
+
+                        </div>
+                                                <div class="swiper-slide swiper-no-swiping" data-src='https://cdn-static.spotpear.com/uploads/picture/product/esp32/JC3248W535/JC3248W535-03-1.jpg'
+                            style="background-image:url(https://cdn-static.spotpear.com/uploads/picture/product/esp32/JC3248W535/JC3248W535-03-1.jpg)">
+                            <!-- <div class="magnify"
+                                style="position:absolute;left: 0;top: 0;width: 800px;height: 800px;background-size: cover;background-image:url(https://cdn-static.spotpear.com/uploads/picture/product/esp32/JC3248W535/JC3248W535-03-1.jpg)">
+                            </div> -->
+
+                            <div class="magnify">
+                                <img src="https://cdn-static.spotpear.com/uploads/picture/product/esp32/JC3248W535/JC3248W535-03-1.jpg" alt="ESP32 S3 3.5 inch LCD Development Board 480x320 Display Capacitive TouchScreen Tablet /MP3 Video /Clock LVGL For Arduino">
+                            </div>
+
+                        </div>
+                                                <div class="swiper-slide swiper-no-swiping" data-src='https://cdn-static.spotpear.com/uploads/picture/product/esp32/JC3248W535/JC3248W535-04-1.jpg'
+                            style="background-image:url(https://cdn-static.spotpear.com/uploads/picture/product/esp32/JC3248W535/JC3248W535-04-1.jpg)">
+                            <!-- <div class="magnify"
+                                style="position:absolute;left: 0;top: 0;width: 800px;height: 800px;background-size: cover;background-image:url(https://cdn-static.spotpear.com/uploads/picture/product/esp32/JC3248W535/JC3248W535-04-1.jpg)">
+                            </div> -->
+
+                            <div class="magnify">
+                                <img src="https://cdn-static.spotpear.com/uploads/picture/product/esp32/JC3248W535/JC3248W535-04-1.jpg" alt="ESP32 S3 3.5 inch LCD Development Board 480x320 Display Capacitive TouchScreen Tablet /MP3 Video /Clock LVGL For Arduino">
+                            </div>
+
+                        </div>
+                                                <div class="swiper-slide swiper-no-swiping" data-src='https://cdn-static.spotpear.com/uploads/picture/product/esp32/JC3248W535/JC3248W535-05-1.jpg'
+                            style="background-image:url(https://cdn-static.spotpear.com/uploads/picture/product/esp32/JC3248W535/JC3248W535-05-1.jpg)">
+                            <!-- <div class="magnify"
+                                style="position:absolute;left: 0;top: 0;width: 800px;height: 800px;background-size: cover;background-image:url(https://cdn-static.spotpear.com/uploads/picture/product/esp32/JC3248W535/JC3248W535-05-1.jpg)">
+                            </div> -->
+
+                            <div class="magnify">
+                                <img src="https://cdn-static.spotpear.com/uploads/picture/product/esp32/JC3248W535/JC3248W535-05-1.jpg" alt="ESP32 S3 3.5 inch LCD Development Board 480x320 Display Capacitive TouchScreen Tablet /MP3 Video /Clock LVGL For Arduino">
+                            </div>
+
+                        </div>
+                                            </div>
+                    <!-- Add Arrows -->
+                    <div class="swiper-button-next swiper-button-white"></div>
+                    <div class="swiper-button-prev swiper-button-white"></div>
+                </div>
+                <div class="swiper-container gallery-thumbs">
+                    <div class="swiper-wrapper">
+                                                <div class="swiper-slide" style="background-image:url(https://cdn-static.spotpear.com/uploads/picture/product/esp32/JC3248W535/JC3248W535-01-1.jpg)">
+                        </div>
+                                                <div class="swiper-slide" style="background-image:url(https://cdn-static.spotpear.com/uploads/picture/product/esp32/JC3248W535/JC3248W535-02-1.jpg)">
+                        </div>
+                                                <div class="swiper-slide" style="background-image:url(https://cdn-static.spotpear.com/uploads/picture/product/esp32/JC3248W535/JC3248W535-03-1.jpg)">
+                        </div>
+                                                <div class="swiper-slide" style="background-image:url(https://cdn-static.spotpear.com/uploads/picture/product/esp32/JC3248W535/JC3248W535-04-1.jpg)">
+                        </div>
+                                                <div class="swiper-slide" style="background-image:url(https://cdn-static.spotpear.com/uploads/picture/product/esp32/JC3248W535/JC3248W535-05-1.jpg)">
+                        </div>
+                                            </div>
+                </div>
+                <div class="control">
+                    <div class="control_left"></div>
+                    <div class="control_right"></div>
+                </div>
+            </div>
+            <div class="product_detail_top_right">
+                <div class="product_detail_right_title">
+                    <h1>ESP32 S3 3.5 inch LCD Development Board 480x320 Display Capacitive TouchScreen Tablet /MP3 Video /Clock LVGL For Arduino</h1>
+                </div>
+                <div class="product_detail_right_price">
+                    <p>$20.99</p>
+                </div>
+                <div class="product_detail_top_right_row">
+                    <!--                     <div class="row"><span>Part Number：</span><span>JC3248W535</span></div>
+                     -->
+                                        <div class="row"><span>Brand：</span><span>SpotPear</span></div>
+                                        <div class="row"><span>SKU：</span><span>0101635</span></div>
+                    
+                    <div class="row"><span>Date：</span><span>2024-08-22 19:12</span></div>
+
+                </div>
+                <div class="product_detail_right_model">
+                    <div class="goods-detail-line mobile-detail clearfix">
+                        <div class="line-left">
+                            Part Number：
+                        </div>
+                        <div class="line-right">
+                                                        <a href="/shop/ESP32-S3-3.5-inch-LCD-Captive-TouchScreen-Display-480x320-Tablet-MP3-Video-Weather-Clock/JC3248W535.html" class="tag-text current_goods">JC3248W535</a>
+                                                        <a href="/shop/ESP32-S3-3.5-inch-LCD-Captive-TouchScreen-Display-480x320-Tablet-MP3-Video-Weather-Clock/JC3248W535-Kit.html" class="tag-text has_goods">JC3248W535-Kit</a>
+                                                    </div>
+                    </div>
+            
+                </div>
+                <div class="product_detail_right_num">
+                    <div>No：</div>
+                    <div class="num_add"><a href="javascript:;" class="minus">-</a> <input type="number"
+                            class="num_show" value="1" max="20000" min="1" oninput="if(value>20000)value=20000"> <a href="javascript:;" class="add">+</a></div>
+                    <div cla="" class="sale_status">
+                                                <span class="sale_success" >In Stock</span>
+                                            </div>        
+                </div>
+                <div class="product_detail_shopcat_share">
+                    <div id="toShopingNotLogin" class="product_detail_right_now" data-pid="1958" data-status="1"
+                    data-gid="3693">
+                        <a href="javascript:void(0)" >Buy It Now</a>
+                    </div>
+                    <div class="product_detail_right_shopcat">
+                        <a href="javascript:void(0)" data-pid="1958" data-status="1"
+                            data-gid="3693" >Add to cart</a>
+                    </div>
+                    <div class="product_detail_right_ask">
+                        <a href="/forum-issue/ESP32-S3-3.5-inch-LCD-Captive-TouchScreen-Display-480x320-Tablet-MP3-Video-Weather-Clock.html">Ask a Question</a>
+                    </div>
+                    <div id="toClip" class="product_detail_right_clipboard">
+                        <a href="javascript:void(0)">Copy Link</a>
+                    </div>
+                </div>
+                <div class="product_detail_top_right_desc rich_text">
+                    <p><span style="font-size: 18px;">JC4832W535 development board is based on ESP32-S3 controller, dual-core CPU, clock frequency up to 240MHZ,integrates awealth of resource peripherals, high-speed</span><br></p><p><span style="font-size: 18px;">SDIOSPl.UART and other functions, supports auto-matic download</span></p>                </div>
+            </div>
+        </div>
+    </div>
+        <div class="product_detail_bottom">
+        <div class="detail_bottom_left">
+            <div class="detail_bottom_left_nav">
+                <ul>
+                                        <li attr-id="1" class="active" ><a
+                            href="javascript:;">DESCRIPTION</a></li>
+                                        <li attr-id="2" ><a href="javascript:;">PACKAGE
+                            CONTENT</a></li>
+                                        <li attr-id="3" ><a
+                            href="javascript:;">SUPPORT</a></li>
+                                        <li attr-id="4" ><a
+                            href="javascript:;">RESOURCES</a></li>
+                    
+                </ul>
+            </div>
+
+            <div attr-id="1" class="detail_bottom_left_content rich_text" >
+                <p style="font-family: 微软雅黑; overflow-wrap: break-word; scroll-behavior: smooth; margin-bottom: 0px; padding: 0px; -webkit-tap-highlight-color: rgba(0, 0, 0, 0); color: rgb(51, 51, 51); font-size: 14px; line-height: 2;"><span style="overflow-wrap: break-word; scroll-behavior: smooth; color: rgb(255, 156, 0);"><span style="overflow-wrap: break-word; scroll-behavior: smooth; font-size: 24px; font-weight: 700;">【</span><span style="overflow-wrap: break-word; scroll-behavior: smooth; font-size: 24px; font-weight: 700;">Note</span></span><span style="overflow-wrap: break-word; scroll-behavior: smooth; font-size: 24px; font-weight: 700;"><span style="overflow-wrap: break-word; scroll-behavior: smooth; color: rgb(255, 156, 0);">】</span></span></p><p style="font-family: 微软雅黑; overflow-wrap: break-word; scroll-behavior: smooth; margin-bottom: 0px; padding: 0px; -webkit-tap-highlight-color: rgba(0, 0, 0, 0); color: rgb(51, 51, 51); font-size: 14px;"><span style="overflow-wrap: break-word; scroll-behavior: smooth; font-size: 18px;"><span style="overflow-wrap: break-word; scroll-behavior: smooth;">】</span><b style="overflow-wrap: break-word; scroll-behavior: smooth; color: rgb(255, 0, 0);"><span style="overflow-wrap: break-word; scroll-behavior: smooth;">D</span></b></span><span style="overflow-wrap: break-word; scroll-behavior: smooth; font-size: 18px;"><b style="overflow-wrap: break-word; scroll-behavior: smooth; color: rgb(255, 0, 0);"><span style="overflow-wrap: break-word; scroll-behavior: smooth;">o not</span></b><span style="overflow-wrap: break-word; scroll-behavior: smooth;">&nbsp;provide</span></span><span style="overflow-wrap: break-word; scroll-behavior: smooth; font-size: 18px;">&nbsp;</span><span style="overflow-wrap: break-word; scroll-behavior: smooth; font-size: 18px;"><span style="overflow-wrap: break-word; scroll-behavior: smooth;">The default Firmware source code,&nbsp;</span><span style="overflow-wrap: break-word; scroll-behavior: smooth; font-weight: bold; color: rgb(255, 0, 0);">But</span><span style="overflow-wrap: break-word; scroll-behavior: smooth;">&nbsp;provides LVGL display and touch&nbsp;</span><span style="overflow-wrap: break-word; scroll-behavior: smooth; color: rgb(255, 0, 0);"><b>basic</b>&nbsp;</span><span style="overflow-wrap: break-word; scroll-behavior: smooth;">examples<br><br></span></span></p><p style="font-family: 微软雅黑; overflow-wrap: break-word; scroll-behavior: smooth; margin-bottom: 0px; padding: 0px; -webkit-tap-highlight-color: rgba(0, 0, 0, 0); color: rgb(51, 51, 51); font-size: 14px; line-height: 2;"><span style="overflow-wrap: break-word; scroll-behavior: smooth; color: rgb(255, 156, 0); font-size: 24px; font-weight: 700;">【Overview】</span></p><p style="font-family: 微软雅黑; overflow-wrap: break-word; scroll-behavior: smooth; margin-bottom: 0px; padding: 0px; -webkit-tap-highlight-color: rgba(0, 0, 0, 0); color: rgb(51, 51, 51); font-size: 14px;"><span style="overflow-wrap: break-word; scroll-behavior: smooth; font-size: 18px;"><span style="overflow-wrap: break-word; scroll-behavior: smooth;"></span></span></p><p style="overflow-wrap: break-word; scroll-behavior: smooth; margin-bottom: 0px; padding: 0px; -webkit-tap-highlight-color: rgba(0, 0, 0, 0);"><span style="color: rgb(51, 51, 51); font-family: 微软雅黑; font-size: 18px; overflow-wrap: break-word; scroll-behavior: smooth;">[] ﻿</span><font color="#333333" face="微软雅黑"><span style="font-size: 18px;">ESP32= MCU+ WiFi+ Bluetooth&nbsp; 16M Flash&nbsp; 8M PSRAM</span></font></p><p style="overflow-wrap: break-word; scroll-behavior: smooth; margin-bottom: 0px; padding: 0px; -webkit-tap-highlight-color: rgba(0, 0, 0, 0);"><font color="#333333" face="微软雅黑"><span style="font-size: 18px;">[] JC4832W535 development board is based on ESP32-S3 controller, dual-core&nbsp;</span></font><span style="font-size: 18px; color: rgb(51, 51, 51); font-family: 微软雅黑;">CPU, clock frequency up to 240MHZ,integrates awealth of resource peripherals, high-speed&nbsp;</span><span style="font-size: 18px; color: rgb(51, 51, 51); font-family: 微软雅黑;">SDIOSPl.UART and other functions, supports au</span><span style="font-size: 18px; color: rgb(51, 51, 51); font-family: 微软雅黑;">to-matic download<br></span><img src="https://cdn-static.spotpear.com/uploads/picture/product/esp32/JC3248W535/JC3248W535-details-01.gif" style="width: 800px;"><br><font color="#ff9c00" face="微软雅黑"><span style="font-size: 24px;"><b>【Remote loT Development Board】<br></b></span></font></p><p style="overflow-wrap: break-word; scroll-behavior: smooth; margin-bottom: 0px; padding: 0px; -webkit-tap-highlight-color: rgba(0, 0, 0, 0);"><font color="#333333" face="微软雅黑"><span style="font-size: 18px;">[] JC4832W535 development board, which gives full play to&nbsp;</span></font><span style="font-size: 18px; color: rgb(51, 51, 51); font-family: 微软雅黑;">the development of the Internet of Things, is a real lnter</span><span style="font-size: 18px; color: rgb(51, 51, 51); font-family: 微软雅黑;">net of Things development tool with a controllable dis</span><span style="font-size: 18px; color: rgb(51, 51, 51); font-family: 微软雅黑;">play screen, which can be used for APP remote control,</span><span style="font-size: 18px; color: rgb(51, 51, 51); font-family: 微软雅黑;">remote environmental data collection, remote data</span><span style="font-size: 18px; color: rgb(51, 51, 51); font-family: 微软雅黑;">fusion, remote Parameter settings and other loT develop.</span><span style="font-size: 18px; color: rgb(51, 51, 51); font-family: 微软雅黑;">ment applications.<br></span><img src="https://cdn-static.spotpear.com/uploads/picture/product/esp32/JC3248W535/JC3248W535-details-02-1.jpg" style="width: 800px;"><br><b style="color: rgb(255, 156, 0); font-family: 微软雅黑; font-size: 24px;">【</b><font color="#ff9c00" face="微软雅黑"><span style="font-size: 24px;"><b>Interface Introduction</b></span></font><b style="color: rgb(255, 156, 0); font-family: 微软雅黑; font-size: 24px;">】<br></b><img src="https://cdn-static.spotpear.com/uploads/picture/product/esp32/JC3248W535/JC3248W535-details-03-2.jpg" style="width: 800px;"><br><b style="color: rgb(255, 156, 0); font-family: 微软雅黑; font-size: 24px;">【</b><font color="#ff9c00" face="微软雅黑"><span style="font-size: 24px;"><b>Product Parameters</b></span></font><b style="color: rgb(255, 156, 0); font-family: 微软雅黑; font-size: 24px;">】<br></b><img src="https://cdn-static.spotpear.com/uploads/picture/product/esp32/JC3248W535/JC3248W535-details-04-2.jpg" style="width: 800px;"><iframe frameborder="0" src="//www.youtube.com/embed/p1M_pHt26SE" width="640" height="360" class="note-video-clip"></iframe><br><span style="font-size: 18px; color: rgb(51, 51, 51); font-family: 微软雅黑;"><br></span></p>            </div>
+
+            <div attr-id="2" class="detail_bottom_left_content rich_text" style="display: none;" >
+                <p><span style="font-size: 18px;">[] JC3248W535</span><br><img src="https://cdn-static.spotpear.com/uploads/picture/product/esp32/JC3248W535/web-JC3248W535.jpg" style="width: 477px;"><br><span style="font-size: 18px;">[] JC3248W535-Kit<br></span><img src="https://cdn-static.spotpear.com/uploads/picture/product/esp32/JC3248W535/web-JC3248W535-Kit-2.jpg" style="width: 400px;"><br></p>            </div>
+
+            <div attr-id="3" class="detail_bottom_left_content rich_text" style="display: none;" >
+                <h3 style="font-family: &quot;Microsoft YaHei&quot;; overflow-wrap: break-word; scroll-behavior: smooth; margin: 0px; padding: 0px; -webkit-tap-highlight-color: rgba(0, 0, 0, 0); word-break: break-word; font-size: 16px; color: rgb(0, 0, 0);">To：</h3><p style="font-family: 微软雅黑; overflow-wrap: break-word; scroll-behavior: smooth; margin-bottom: 0px; padding: 0px; -webkit-tap-highlight-color: rgba(0, 0, 0, 0); color: rgb(51, 51, 51); word-break: break-word; text-indent: 40px; font-size: 20px;"></p><p style="font-family: 微软雅黑; overflow-wrap: break-word; scroll-behavior: smooth; margin-bottom: 0px; padding: 0px; -webkit-tap-highlight-color: rgba(0, 0, 0, 0); color: rgb(51, 51, 51); word-break: break-word; text-indent: 40px; font-size: 20px;"></p><p style="font-family: 微软雅黑; overflow-wrap: break-word; scroll-behavior: smooth; margin-top: 15px; margin-bottom: 15px; padding: 0px; -webkit-tap-highlight-color: rgba(0, 0, 0, 0); color: rgb(51, 51, 51); word-break: break-word; text-indent: 40px; font-size: 20px;"><span style="overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word; font-size: 14px;">Dear Customers, There may be a lag of several hours before we could process your order, depending on the time difference between your location and ours. Sincerely hoping your understanding!</span></p><h2 style="font-family: 微软雅黑; overflow-wrap: break-word; scroll-behavior: smooth; margin: 0px; padding: 0px; -webkit-tap-highlight-color: rgba(0, 0, 0, 0); color: rgb(51, 51, 51); word-break: break-word; font-size: 20px;">Email(support)</h2><p style="font-family: 微软雅黑; overflow-wrap: break-word; scroll-behavior: smooth; margin-top: 15px; margin-bottom: 15px; padding: 0px; -webkit-tap-highlight-color: rgba(0, 0, 0, 0); color: rgb(51, 51, 51); word-break: break-word; text-indent: 40px; font-size: 20px;"><span style="overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word; font-size: 14px;"></span></p><p style="font-family: 微软雅黑; overflow-wrap: break-word; scroll-behavior: smooth; margin-right: 30px; margin-bottom: 0px; padding: 0px; -webkit-tap-highlight-color: rgba(0, 0, 0, 0); color: rgb(51, 51, 51); word-break: break-word; font-size: 20px;">services01@spotpear.com</p>            </div>
+
+            <div attr-id="4" class="detail_bottom_left_content" style="display: none;"
+                >
+                                <a href="/wiki/ESP32-S3-3.5-inch-LCD-Captive-TouchScreen-Display-480x320-Tablet-MP3-Video-Weather-Clock.html" target="_blank">
+                    <div class="row"><span class="div4_left t_o">1.&nbsp;ESP32 S3 3.5 inch LCD User Guide</span><span
+                            class="div4_right t_o">2024-08-23 14:44</span></div>
+                </a>
+                            </div>
+
+        </div>
+        
+        <div class="detail_bottom_right">
+
+            <span class="tag_label">TAG：</span>
+                                <span class="tag"><a href="/shop/Luckfox-Lyra-Pi-RK3506-WiFi6-Bluetooth5-4G.html">Luckfox Lyra Pi RK3506</a></span>
+                                <span class="tag"><a href="/shop/Industrial-USB-TO-RS232-RS485-Serial-UART-FT232RNL.html">Industrial UART Converter USB RS232/485 FT232RNL Compact Size</a></span>
+                                <span class="tag"><a href="/shop/Raspberry-Pi-5-PCIe-WIFI7-Google-TPU-BE200-AX210-AX200-WIFI6E.html">Raspberry Pi 5 PCIe WIFI7 Google TPU BE200 AX210 AI</a></span>
+                                <span class="tag"><a href="/shop/PI5-CASE-A.html">Raspberry Pi 5 Rainbow Acrylic Case Colorful Translucent Acrylic Case Supports Installing Official Active Cooler</a></span>
+                                <span class="tag"><a href="/shop/Raspberry-Pi-13.3-inch-LCD-DSI-MIPI-1920x1080-Display-Capacitive-Touchscreen.html">Raspberry Pi 13.3 inch DSI Display MIPI LCD Capacitive TouchScreen 1920x1080 Bookworm</a></span>
+                                <span class="tag"><a href="/shop/Raspberry-Pi-5-PCIE-AI-Kit-Coral-Google-TPU-MPTPU.html">MPTPU Raspberry Pi 5 TPU AI Kit PCIe Google Coral Edge</a></span>
+                                <span class="tag"><a href="/shop/Milk-V-Duo-256MB.html">Linux Board</a></span>
+                                <span class="tag"><a href="/shop/Raspberry-Pi-Compute-Module-5-PoE-BASE-A-CM5-Lite-eMMC.html">Raspberry Pi Compute Module 5 CM5 PoE BASE A IO Board</a></span>
+                                <span class="tag"><a href="/index/product/detail/id/1431.html">Intel 12th</a></span>
+                                <span class="tag"><a href="/shop/16mm-Telephoto-CS-Lens-Raspberry-Pi-HQ-Camera-Global-Shutter.html">16mm Telephoto Lens Raspberry Pi High Quality Camera Global Shutter</a></span>
+                                <span class="tag"><a href="/index/product/detail/id/1421.html">H618</a></span>
+                                <span class="tag"><a href="/shop/Raspberry-Pi-Pico-2-RP2350-Linux-MINI-RP2350A-USB.html">Raspberry Pi Pico 2 Pro RP2350A Linux PSRAM-8MB Development Board Display TouchScreen Camera</a></span>
+                                <span class="tag"><a href="/shop/16-inch-4K-Type-C-Monitor-HDR-DisplayScreen-Computer-PC-Raspberry-Pi-Jetson-PC-120Hz.html"> Xbox/PS4/Switch</a></span>
+                                <span class="tag"><a href="/shop/ESP32-S3-S3FH4R2-Zero.html">ESP32-S3FH4R2</a></span>
+                                <span class="tag"><a href="/shop/ESP32-C5-1.54inch-LCD-Display-TouchScreen-AI-DeepSeek-262K.html">ESP32 C5 AI 1.54inch Development Board 1.54 inch TouchScreen Display DeepSeek</a></span>
+                                <span class="tag"><a href="/index/product/detail/id/658.html">Raspberry Pi 4B ABS black shell Case For Official Original 7 inch 800x480 display Touch Screen</a></span>
+                                <span class="tag"><a href="/shop/ESP32-C6-B-ESP32-C6FH8-Bluetooth-5-WiFi-6.html">ESP32-C6 Zero B Mini Wide Voltage Board Supports WiFi 6 and Bluetooth 5</a></span>
+                                <span class="tag"><a href="/shop/ESP32-P4-5-inch-LCD-Display-TouchScreen-WIFI6-OV5647.html">ESP32-P4-WIFI6 5inch LCD Display AI Development Board 720&amp;amp;times;1280 5 inch TouchScreen Deepseek</a></span>
+                                <span class="tag"><a href="/shop/2.13inch-NFC-Powered-e-Paper-G-RYBW-E-ink-Screen-Wireless-Power.html">2.13 inch Passive NFC e-Paper ink (G) RYBW Display Screen No Need Battery Wireless Power &amp; Data Transfer</a></span>
+                                <span class="tag"><a href="/shop/ESP32-C3-desktop-trinket-Mini-TV-Portable-Pendant-LVGL-1.44inch-LCD-ST7735.html">ESP32</a></span>
+                        </div>
+        
+        <div class="detail_bottom_right">
+            <span style="font-size: 18px;">Forum：</span>
+
+                        <div style="display: block;color: blue;"><a href="/index/forum/detail/id/375.html">1、Retropi?</a></div>
+                        <div style="display: block;color: blue;"><a href="/index/forum/detail/id/160.html">2、Milk-V-Duo Arduino sketch x linux communication</a></div>
+                        <div style="display: block;color: blue;"><a href="/index/forum/detail/id/333.html">3、ESP32 S3 4.3inch LCD I/Os</a></div>
+                        <div style="display: block;color: blue;"><a href="/index/forum/detail/id/14753.html">4、Manual</a></div>
+                        <div style="display: block;color: blue;"><a href="/index/forum/detail/id/114.html">5、Where is the driver for Raspberry Pi LCD 3D Display Transparent Screen Refractive Prism Game Mini TV?</a></div>
+                    </div>
+        
+        <div class="detail_bottom_right">
+            <div class="detail_bottom_right_search">
+            </div>
+            <div class="detail_history">
+                <div class="detail_history_title">
+                    <h1>Recommended For You</h1>
+                </div>
+                <div class="detail_history_item_box">
+                                        <div class="detail_history_item">
+                        <a target="_blank" href="/shop/Raspberry-Pi-HMI-DSI-MIPI-DISP-BASE-ACCE-8inch-10.1inch-4K.html">
+                            <div class="detail_history_item_top">
+                                <img src="https://cdn-static.spotpear.com/uploads/picture/product/raspberry-pi/raspberry-pi-lcd/RPI-HMI-8A-ACCE/RPI-HMI-8A-ACCE-01-250-1-1.jpg" alt="" width="250" height="250">
+                            </div>
+                            <div class="detail_history_item_bottom">
+                                <div class="item_title_price t_o">$79.9-94.9</div>
+                                <p class="product_model">RPI-HMI-8A-ACCE</p>
+                                <p class="t_o2">Raspberry Pi 8/10.1inch Touch Screen industrial All-in-one Aluminum enclosure supporting 4K output</p>
+                            </div>
+                        </a>
+                    </div>
+                                        <div class="detail_history_item">
+                        <a target="_blank" href="/index/product/detail/id/1021.html">
+                            <div class="detail_history_item_top">
+                                <img src="https://cdn-static.spotpear.com/uploads/picture/product/raspberry-pi/rpi-cm/cm4-to-4b-io-board/cm4-to-4b-io-board-10-250.jpg" alt="" width="250" height="250">
+                            </div>
+                            <div class="detail_history_item_bottom">
+                                <div class="item_title_price t_o">22/26.89</div>
+                                <p class="product_model">CM4-to-4B-IO-Board</p>
+                                <p class="t_o2">Raspberry Pi CM4 IO Board CM4 to 4B interface expansion board CM4 to PI4B Adapter</p>
+                            </div>
+                        </a>
+                    </div>
+                                        <div class="detail_history_item">
+                        <a target="_blank" href="/shop/WT9011-BT50-9-Axis-Accelerometer-Gyroscope-Sensor-Electronic-Compass-Magnetometer.html">
+                            <div class="detail_history_item_top">
+                                <img src="https://cdn-static.spotpear.com/uploads/picture/product/module/sensors/WT9011DCL/WT9011DCL-01-250.jpg" alt="" width="250" height="250">
+                            </div>
+                            <div class="detail_history_item_bottom">
+                                <div class="item_title_price t_o">$23.9-41.9</div>
+                                <p class="product_model">WT9011DCL</p>
+                                <p class="t_o2">WT9011DCL Bluetooth 9-Axis Accelerometer Gyroscope 9DOF Angle Sensor Electronic Compass Magnetometer Inclinometer Bluetooth 5.0 For Arduino</p>
+                            </div>
+                        </a>
+                    </div>
+                                        <div class="detail_history_item">
+                        <a target="_blank" href="/index/product/detail/id/572.html">
+                            <div class="detail_history_item_top">
+                                <img src="https://cdn-static.spotpear.com/uploads/picture/product/raspberry-pi/raspberry-pi-hats/ups-power-new/ups-power-new-01-250.jpg" alt="" width="250" height="250">
+                            </div>
+                            <div class="detail_history_item_bottom">
+                                <div class="item_title_price t_o">$23.89</div>
+                                <p class="product_model">PS-18650-Lite</p>
+                                <p class="t_o2">Raspberry pi UPS Power Extension Board With RTC, Measurement, 5V</p>
+                            </div>
+                        </a>
+                    </div>
+                                    </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="mark-msg"></div>
+</div>
+<div class="footer">
+    <div class="footer_body">
+        <div class="footer_body_left">
+            <ul>
+                                <li >
+                    <a href="/index/product/new.html" >NEW</a>
+                </li>
+                                <li class="active">
+                    <a href="/index/product/index.html" >PRODUCTS</a>
+                </li>
+                                <li >
+                    <a href="/index/study/index.html" >ARTICLES</a>
+                </li>
+                                <li >
+                    <a href="/index/about_us/index.html" >ABOUT US</a>
+                </li>
+                                <li >
+                    <a href="/index/contact/index.html" >CONTACT US</a>
+                </li>
+                                <li >
+                    <a href="/index/pay/index.html" >SHOP</a>
+                </li>
+                            </ul>
+            <div class="beian">©Copyright 2015 Berlinger Haus | All Rights Reserved</div>
+        </div>
+        <div class="footer_body_right">
+            <div class="row">Address：Rm401, building 4, Enlai industrial city, Nankang Road, Danzhutou community, Nanwan street, Longgang District, Shenzhen</div>
+            <!-- <div class="row">Phone：</div> -->
+            <div class="row">Email：tech-support@spotpear.com        (Only tech support .Order see 'CONTACT US' at our web )</div>
+        </div>
+    </div>
+</div>
+
+<script type="text/javascript" src="https://static.spotpear.com/static/index/js/jquery.min.js"></script>
+<script type="text/javascript" src="https://static.spotpear.com/static/index/js/axios.min.js"></script>
+<script type="text/javascript" src="https://static.spotpear.com/static/index/js/fun.js"></script>
+<script type="text/javascript" src="https://static.spotpear.com/static/index/js/index.js"></script>
+<script charset="UTF-8" id="LA_COLLECT" src="//sdk.51.la/js-sdk-pro.min.js?id=K0qS1Mf3niJRHxnS&ck=K0qS1Mf3niJRHxnS&autoTrack=true"></script>
+
+</body>
+<script src="https://static.spotpear.com/static/index/js/swiper.js"></script>
+<script src="https://static.spotpear.com/static/index/js/layui/layui.js"></script>
+<script src="https://static.spotpear.com/static/index/js/jquery.zoombie.js"></script>
+<script src="https://static.spotpear.com/static/index/js/clipboard.js"></script>
+<script>
+    
+    $(function () {
+        var galleryThumbs = new Swiper('.gallery-thumbs', {
+            spaceBetween: 6,
+            slidesPerView: 4,
+            // loop: true,
+            freeMode: true,
+            loopedSlides: 5, //looped slides should be the same
+            watchSlidesVisibility: true,
+            watchSlidesProgress: true,
+        });
+        var galleryTop = new Swiper('.gallery-top', {
+            spaceBetween: 10,
+            // loop: true,
+            loopedSlides: 5, //looped slides should be the same
+            navigation: {
+                nextEl: '.swiper-button-next',
+                prevEl: '.swiper-button-prev',
+            },
+            thumbs: {
+                swiper: galleryThumbs,
+            },
+        });
+        
+        $('.control_left').click(function () {
+            $('.swiper-button-prev').click()
+        })
+        $('.control_right').click(function () {
+            $('.swiper-button-next').click()
+        })
+
+        $('.gallery-top .swiper-slide .magnify').zoombie();
+        $('.gallery-top .swiper-wrapper .swiper-slide').click(function () {
+            window.location.href = $(this).attr('data-src')
+        })
+
+        $('.product_detail_right_shopcat a').click(function () {
+            var status = $(this).data("status");
+            var bl_cart = unescape(getCookie('bl_cart'))
+            var num = parseInt($(".num_show").val())
+
+            if(status != 1 && status != 2){
+                return;
+            }
+
+            if(num<1){
+                return;
+            }
+
+            var goods = {
+                product_id: $(this).data("pid"),
+                num: num,
+                is_select: 1,
+                goods_id: $(this).data("gid")
+            };
+            if (getCookie('bl_cart')) {
+                var cart = $.parseJSON(bl_cart);
+                var addBool = true
+                for (let index = 0; index < cart.length; index++) {
+                    if (cart[index].product_id == goods.product_id && cart[index].goods_id == goods.goods_id) {
+                        cart[index].num += goods.num
+                        if(cart[index].num > 20000){
+                            var cartMsg = '<div class="msg-info msg-error">' +
+                                '<p>No more than 20K for a single model</p>' +
+                                '</div>';
+                                $('.mark-msg').html(cartMsg);
+                                setTimeout(function(){
+                                    $('.mark-msg').html('');
+                                },3000)
+                            return;
+                        }
+                        cart[index].is_select = goods.is_select
+                        addBool = false
+                        break;
+                        
+                    }
+                }
+                if (addBool) {
+                    cart.push(goods)
+                }
+                
+            } else {
+                var cart = new Array()
+                cart.push(goods)
+            }
+            
+            console.log(cart, goods)
+
+            var json = JSON.stringify(cart)
+            setCookie('bl_cart', escape(json), 3600 * 24 * 30)
+
+            var cartMsg = '<div class="msg-info">' +
+                '<p>Added to <a class="blue_link" href="/index/pay/cart.html">cart</a></p>' +
+                '</div>';
+                $('.mark-msg').html(cartMsg);
+            setTimeout(function(){
+                $('.mark-msg').html('');
+            },3000)
+
+            cartNum()
+        })
+
+        $('.minus').click(function () {
+            var num = parseInt($(".num_show").val())
+            if (num < 2) {
+                return
+            }
+            num -= 1;
+            $(".num_show").val(num)
+        })
+        $('.add').click(function () {
+            var num = parseInt($(".num_show").val())
+            num += 1;
+            if (num > 20000) {
+                return
+            }
+            $(".num_show").val(num)
+        })
+
+        $('#toShoping').click(function () {
+            var status = $(this).data("status");
+            var goods_id = $(this).data("gid");
+            var num = parseInt($(".num_show").val())
+
+            if(status != 1 && status != 2){
+                return;
+            }
+            location.href ='/index/pay/cashier.html?goods_id='+goods_id+'&goods_num='+num
+        })
+        $('#toShopingNotLogin').click(function () {
+            var cartMsg = '<div class="msg-info msg-error">' +
+                '<p>You haven\'t signed in yet! <a class="blue_link" href="/index/auth/login.html">Sign in</a></p>' +
+                '</div>';
+                $('.mark-msg').html(cartMsg);
+            setTimeout(function(){
+                $('.mark-msg').html('');
+            },3000)
+        })
+    })
+    window.onload = function () {
+        // 复制链接
+        var isClick = false
+
+        var url = location.href;
+        var clipboard = new ClipboardJS('#toClip', {
+            text: function() {
+                return url
+            }
+        });
+        $('#toClip').click(function () {
+            getClip()
+            var timer = setTimeout(function () {
+                if (!isClick) {
+                    getClip()
+                    clearTimeout(timer)
+                }
+            }, 1000)
+        })
+        
+        function getClip() {
+            // console.log('ok', url, clipboard)
+            clipboard.on('success', function(e) {
+                console.info('Action:', e.action);
+                console.info('Text:', e.text);
+                console.info('Trigger:', e.trigger);
+                var cartMsg = '<div class="msg-info">' +
+                '<p>Link copied successfully!</p>' +
+                '</div>';
+                $('.mark-msg').html(cartMsg);
+                setTimeout(function(){
+                    $('.mark-msg').html('');
+                },3000)
+                isClick = true
+                e.clearSelection();
+            });
+
+            clipboard.on('error', function(e) {
+                console.error('Action:', e.action);
+                console.error('Trigger:', e.trigger);
+            });
+        }
+    }
+</script>
+
+</html>

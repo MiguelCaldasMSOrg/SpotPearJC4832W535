@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <!-- <meta name="viewport" content="width=1920px, user-scalable=no"> -->
+    <!--<meta name="viewport" content="width=device-width, initial-scale=1.0,minimum-scale=1.0,maximum-scale=1.0, user-scalable=no">-->
+    <title>ESP32 S3 3.5 inch LCD Development Board 480x320 Display Capacitive TouchScreen Tablet /MP3 Video /Weather Clock LVGL For Arduino</title>
+    <meta name="keywords" content="ESP32 S3 3.5 inch LCD Development Board 480x320 Display Capacitive TouchScreen Tablet /MP3 Video /Weather Clock LVGL For Arduino">
+    <meta name="description" content="【Tutorial】
+】Distribution Network
+The weather clock of this device needs to be networked.
+After powering on, the device will automatically open an AP named My-Ap, and the password is 12345678. Connect to this AP with your mobile phone, and the network configuration page will pop up after a while, automatically searching for hotspots in the current environment. Select your hotspot and enter the password to complete the network configuration. After the network configuration is completed, the screen will obtain an IP address, which can be viewed on the WIFI page in the settings.
+】The second control method: Web control
+】Operation of each function
+】User Guide Detailed instructions for each function
+【Environmental Installation】
+】Installing using Arduino IDE
+】This is how to install Arduino-ESP32 directly from the Arduino IDE.
+【Sample program usage】
+【Resource】
+【Restore factory firmware】
+】Firmware Download
+】Download and open the burning software
+】How to use
+【After-sales】">
+
+    <link rel="shortcut icon" href="https://cdn-static.spotpear.com/uploads/picture/web/spotpear-logo-2.png" />
+    <link rel="bookmark" href="https://cdn-static.spotpear.com/uploads/picture/web/spotpear-logo-2.png" />
+
+    <!-- <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Noto+Sans+SC:100,300,400,500,700,900"> -->
+    <link rel="stylesheet" href="https://static.spotpear.com/static/index/css/reset.css">
+    <link rel="stylesheet" href="https://static.spotpear.com/static/index/css/iconfont.css?v=20230326">
+    <link rel="stylesheet" href="https://static.spotpear.com/static/index/js/layui/css/layui.css">
+    <link rel="stylesheet" href="https://static.spotpear.com/static/index/css/swiper.css">
+    <link rel="stylesheet" href="https://static.spotpear.com/static/index/css/animate.min.css">
+    <link rel="stylesheet" href="https://static.spotpear.com/static/index/css/common.css?v=2020">
+    
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CJKW0XKGBE"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-CJKW0XKGBE');
+</script>
+    <script type="text/javascript" src="https://static.spotpear.com/static/index/js/vue@2.js"></script>
+
+<link rel="stylesheet" href="https://static.spotpear.com/static/index/css/other.css">
+</head>
+
+
+
+<body>
+
+    <div class="container">
+
+        <div class="header_con">
+            <div class="header_div">
+                <div class="welcome user_link fl">
+
+                </div>
+                <div class="fr">
+                    <div class="login_info fl">
+                        <a href="/index/forum/index.html">Forum</a>
+                        <span style="margin: 10px;">|</span>
+                    </div>
+                    
+                                        <div class="login_btn fl">
+                                                <a href="/index/auth/login.html?next=/wiki/ESP32-S3-3.5-inch-LCD-Captive-TouchScreen-Display-480x320-Tablet-MP3-Video-Weather-Clock.html">Sign in</a>
+                                                <span>|</span>
+                                                <a href="/index/auth/login.html?type=register&next=/wiki/ESP32-S3-3.5-inch-LCD-Captive-TouchScreen-Display-480x320-Tablet-MP3-Video-Weather-Clock.html">Register</a>
+                                            </div>
+                                        <div class="user_link fl">
+                        <span>|</span>
+                                                <a href="/index/auth/login.html?next=/wiki/ESP32-S3-3.5-inch-LCD-Captive-TouchScreen-Display-480x320-Tablet-MP3-Video-Weather-Clock.html" onclick="return is_login_link(this)">Account</a>
+                                                <span>|</span>
+                                                <a href="/index/auth/login.html?next=/wiki/ESP32-S3-3.5-inch-LCD-Captive-TouchScreen-Display-480x320-Tablet-MP3-Video-Weather-Clock.html" onclick="return is_login_link(this)">My Orders</a>
+                                                <div class="cart_nav_box">
+                            <a href="/index/pay/cart.html" class="cart_nav_link">Cart(<em class="cart-num">0</em>)</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="header" style="display:flex">
+
+            <div class="header_body">
+
+                <div class="left">
+
+                    <a href="/">
+
+                        <img src="https://cdn-static.spotpear.com/uploads/picture/web/spotpear-logo-2.png" alt="">
+
+                        <span>Spotpear</span>
+
+                    </a>
+
+                </div>
+
+                <div class="right">
+
+                    <ul class="father">
+
+                        <!-- class='active' -->
+
+                        
+                        <li >
+
+                            <a href="/index/product/new.html" >NEW</a>
+
+                            <ul class="child">
+
+                                
+                            </ul>
+
+                        </li>
+
+                        
+                        <li >
+
+                            <a href="/index/product/index.html" >PRODUCTS</a>
+
+                            <ul class="child">
+
+                                
+                            </ul>
+
+                        </li>
+
+                        
+                        <li class="active" >
+
+                            <a href="/index/study/index.html" >ARTICLES</a>
+
+                            <ul class="child">
+
+                                
+                            </ul>
+
+                        </li>
+
+                        
+                        <li >
+
+                            <a href="/index/about_us/index.html" >ABOUT US</a>
+
+                            <ul class="child">
+
+                                
+                            </ul>
+
+                        </li>
+
+                        
+                        <li >
+
+                            <a href="/index/contact/index.html" >CONTACT US</a>
+
+                            <ul class="child">
+
+                                
+                            </ul>
+
+                        </li>
+
+                        
+                        <li >
+
+                            <a href="/index/pay/index.html" >SHOP</a>
+
+                            <ul class="child">
+
+                                
+                            </ul>
+
+                        </li>
+
+                                            </ul>
+	<style>
+	.search .sele{
+		border-radius: 0;
+  border: none;
+  border: 0;
+  outline: none;
+	}
+	</style>
+
+                    <form action="/index/search/index.html">
+					
+
+                        <div class="search">
+							<select class="sele" name="lx" >
+								<option value="0" >PRODUCTS</option>
+								<option value="1" >ARTICLES</option>
+                                <option value="2" >FORUM</option>
+							</select>
+
+      
+
+                            <input type="text" id="top_search" required name="keywords" value=""
+
+                                placeholder="">
+								
+							 <div class="search_btn" id="top_search_img">
+                            
+                                <img src="https://static.spotpear.com/static/index/img/search1.png" alt="">
+                            
+                            </div>
+
+                        </div>
+
+                    </form>
+
+                    <div class="mobile_nav">
+
+                        <img class="slideDown" src="https://static.spotpear.com/static/index/img/nav.png" alt="">
+
+                        <img class="close" src="https://static.spotpear.com/static/index/img/nav_close.png" alt="">
+
+                    </div>
+
+                </div>
+
+                <div class="mobile_banner_nav">
+
+                    <div class="mobile_banner_nav_shadow">
+
+                        <ul>
+
+                            
+                            <li >
+
+                                <a href="/index/product/new.html" >NEW</a>
+
+                                <ul class="child">
+
+                                    
+                                </ul>
+
+                            </li>
+
+                            
+                            <li >
+
+                                <a href="/index/product/index.html" >PRODUCTS</a>
+
+                                <ul class="child">
+
+                                    
+                                </ul>
+
+                            </li>
+
+                            
+                            <li class="active" >
+
+                                <a href="/index/study/index.html" >ARTICLES</a>
+
+                                <ul class="child">
+
+                                    
+                                </ul>
+
+                            </li>
+
+                            
+                            <li >
+
+                                <a href="/index/about_us/index.html" >ABOUT US</a>
+
+                                <ul class="child">
+
+                                    
+                                </ul>
+
+                            </li>
+
+                            
+                            <li >
+
+                                <a href="/index/contact/index.html" >CONTACT US</a>
+
+                                <ul class="child">
+
+                                    
+                                </ul>
+
+                            </li>
+
+                            
+                            <li >
+
+                                <a href="/index/pay/index.html" >SHOP</a>
+
+                                <ul class="child">
+
+                                    
+                                </ul>
+
+                            </li>
+
+                            
+                        </ul>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="fixed_right">
+
+            <ul>
+
+                <li class="service" attr-show='qq_list'>
+
+                    <a href="javasrcipt:;"><span class="iconfont icon-kefu"></span></a>
+
+                </li>
+
+                <li class="service" attr-show='phone_list'>
+
+                    <a href="javasrcipt:;"><span class="iconfont icon-dianhua"></span></a>
+
+                </li>
+
+                <li class="service" attr-show='email_list'>
+
+                    <a href="javasrcipt:;"><span class="iconfont icon-666666"></span></a>
+
+                </li>
+
+                <li class="service" attr-show='wx_list'>
+
+                    <a href="javasrcipt:;"><span class="iconfont icon-weixin"></span></a>
+
+                </li>
+
+                <li class="qr_code">
+
+                    <a href="javascript:;"><span class="iconfont icon-erweima"></span></a>
+
+                    <div id="qr_code_box">
+
+                        <img src="https://cdn-static.spotpear.com/uploads/picture/web/jishu.jpg" alt="">
+                                                <img src="https://cdn-static.spotpear.com/uploads/picture/web/dianhua111.jpg" alt="">
+                        
+                    </div>
+
+                </li>
+                <li class="service-gwc">
+                    <a href="/index/pay/cart.html"><span class="iconfont icon-gouwuche"></span><span  class="icon-text" style="margin-top: -10px; margin-left: 5px;">(<em class="cart-num">0</em>)</span> </a>
+                </li>
+                <li class="service-user">
+                                            <a href="/index/auth/login.html?next=/wiki/ESP32-S3-3.5-inch-LCD-Captive-TouchScreen-Display-480x320-Tablet-MP3-Video-Weather-Clock.html"><span class="iconfont icon-user"></span><span class="icon-text">Account</span></a>
+                                        </li>
+                <li class="service-forum">
+                    <a href="/index/forum/index.html"><span class="iconfont icon-luntan"></span><span class="icon-text"><b>Forum</b></span></a>
+                </li>
+                <li class="go_top"><a href="#"><span class="iconfont icon-top"></span></a></li>
+
+            </ul>
+
+            <div class="fiexed_text">
+
+                <!-- QQ客服最多放12个 -->
+
+                <ul class="qq_list">
+
+                    
+                    <li><a href="javascript:;"><span class="iconfont icon-kefu"></span>sales/support</a>
+
+                        <p>Google Chat:---</p>
+
+                    </li>
+
+                    
+                </ul>
+
+                <!-- 电话最多放6个 -->
+
+                <ul class="phone_list">
+
+                    
+                    <li><a href="javascript:;"><span class="iconfont icon-dianhua"></span>sales</a>
+
+                        <p>+86-0755-88291180</p>
+
+                    </li>
+
+                    
+                </ul>
+
+                <!-- 邮箱最多放6个 -->
+
+                <ul class="email_list">
+
+                    
+                    <li><a target="_blank" href="mailto:sales@spotpear.com"><span
+
+                                class="iconfont icon-666666"></span>sales01</a>
+
+                        <p>sales@spotpear.com</p>
+
+                    </li>
+
+                    
+                    <li><a target="_blank" href="mailto:dragon_manager@163.com"><span
+
+                                class="iconfont icon-666666"></span>sales02</a>
+
+                        <p>dragon_manager@163.com</p>
+
+                    </li>
+
+                    
+                    <li><a target="_blank" href="mailto:tech-support@spotpear.com"><span
+
+                                class="iconfont icon-666666"></span>support</a>
+
+                        <p>tech-support@spotpear.com</p>
+
+                    </li>
+
+                    
+                    <li><a target="_blank" href="mailto:zhoujie@spotpear.com"><span
+
+                                class="iconfont icon-666666"></span>CEO-Complaints</a>
+
+                        <p>zhoujie@spotpear.com</p>
+
+                    </li>
+
+                    
+                </ul>
+
+                <!-- 微信最多放6个 -->
+
+                <ul class="wx_list">
+
+                    
+                    <li><a href="javascript:;"><span class="iconfont icon-weixin"></span>Only Tech-Support</a>
+
+                        <p>WhatsApp:13246739196</p>
+
+                    </li>
+
+                    
+                    <li><a href="javascript:;"><span class="iconfont icon-weixin"></span>Purchase/Shipping/Refund</a>
+
+                        <p>WhatsApp:13424403025</p>
+
+                    </li>
+
+                    
+                </ul>
+
+            </div>
+
+        </div>
+<style>
+.detail_right_text div {
+    float: left;
+    font-size: 14px;
+}
+
+.detail_right_text .yc {
+    width: 100px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.detail_right_text .red {
+    color: red;
+}
+    /* 基础样式 */
+.article-directory {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  font-family: Arial, sans-serif;
+}
+
+.article-directory ul {
+  padding-left: 20px; /* 或使用margin，根据个人偏好调整 */
+}
+
+.article-directory a {
+  text-decoration: none;
+  color: #333; /* 文本颜色 */
+  display: block;
+  padding: 5px 0; /* 上下内边距，形成点击区域 */
+  transition: color 0.3s ease; /* 颜色过渡效果 */
+}
+
+/* 鼠标悬停效果 */
+.article-directory a:hover {
+  color: #007BFF; /* 鼠标悬停文本颜色 */
+}
+
+/* 当前选中项的样式 */
+.article-directory a.active {
+  font-weight: bold;
+  color: #007BFF; /* 或其他突出颜色 */
+}
+
+/* 可选：为不同级别的目录添加不同的样式 */
+.article-directory li ul a {
+  /* 在这里自定义二级及更深层次链接的样式，例如字体大小、颜色等 */
+}    
+.tag {
+        display:inline;
+		padding:5px;
+		font:14px/28px 'microsoft yahei';
+		background-color:#E8E8E8;
+		color:#666;
+		border-radius:4px;
+        line-height: 35px;
+		transition-duration:0.2s;
+    }
+    .stag {
+        /* display:block;
+		height:28px;
+		padding:0 10px;
+		float:left;
+		margin-right:6px;
+		margin-top:3px;
+		font:14px/28px 'microsoft yahei';
+		background-color:#E8E8E8;
+		color:#666;
+		border-radius:4px;
+		transition-duration:0.2s; */
+
+
+        padding: 3px 5px 3px 5px;
+        margin: 2px;
+        font: 14px/28px 'microsoft yahei';
+        background-color: #E8E8E8;
+        color: #666;
+        border-radius: 5px;
+        transition-duration: 0.2s;
+    }
+    .tag_label {
+		font:14px/28px 'microsoft yahei';
+		color:#666;
+    }
+</style>
+<div class="index_body">
+    <div class="study_body">
+        <div class="study_detail_content">
+            
+            <div class="product_detail_nav">
+
+                <ul>
+                    <li><a target="_blank" href="/">HOME</a></li>
+                    <li>></li>
+                    <li><a target="_blank" href="/index/study/index.html">ARTICLES</a></li>
+                                        <li>></li>
+                    <li><a target="_blank" href="/wiki-category/Common-Moudle.html">Common Moudle</a></li>
+                                        <li>></li>
+                    <li><a target="_blank" href="/wiki-category/Common-Moudle-ESP.html">ESP</a></li>
+                                    </ul>
+
+            </div>
+
+            <div class="study_detail_title">
+                <h1>ESP32 S3 3.5 inch LCD User Guide</h1>
+            </div>
+            
+            <div class="study_detail_bottom">
+                <div class="study_detail_left">
+                    <div class="detail_left_nav">
+                        <ul>
+                                                        <li attr-id="1" class="active"><a href="javascript:;">User guide</a></li>
+                                                        <li><a href="/index/forum/questions/product_id/1958.html" style="color: red;">Ask a Question</a></li>
+
+                                                        
+                        </ul>
+                    </div>
+                    
+                    <div attr-id="1" class="detail_left_content rich_text" >
+                        <h1 name="【Tutorial】" id="【Tutorial】"><b style="overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word;"><span style="overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word; font-size: 26px; color: rgb(255, 156, 0);">【Tutorial】</span></b></h1><h2 name="】Distribution Network" id="】Distribution Network"><span style="overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word; font-size: 18px; color: rgb(255, 156, 0);">】Distribution Network</span></h2><p style="overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word; margin-bottom: 0px; padding: 0px; -webkit-tap-highlight-color: rgba(0, 0, 0, 0);"><font color="#333333" face="微软雅黑"><span style="font-size: 18px;">The weather clock of this device needs to be networked.</span></font></p><p style="overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word; margin-bottom: 0px; padding: 0px; -webkit-tap-highlight-color: rgba(0, 0, 0, 0);"><font color="#333333" face="微软雅黑"><span style="font-size: 18px;">After powering on, the device will automatically open an AP named My-Ap, and the password is 12345678. Connect to this AP with your mobile phone, and the network configuration page will pop up after a while, automatically searching for hotspots in the current environment. Select your hotspot and enter the password to complete the network configuration. After the network configuration is completed, the screen will obtain an IP address, which can be viewed on the WIFI page in the settings.</span></font></p><p style="overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word; margin-bottom: 0px; padding: 0px; -webkit-tap-highlight-color: rgba(0, 0, 0, 0);"><font color="#333333" face="微软雅黑"><span style="font-size: 18px;"><br></span></font></p><p style="overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word; margin-bottom: 0px; padding: 0px; -webkit-tap-highlight-color: rgba(0, 0, 0, 0);"><font color="#333333" face="微软雅黑"><span style="font-size: 18px;">Note: Some mobile phones will automatically disconnect the hotspot and use the 5G network once they find that the hotspot cannot connect to the Internet. At this time, you need to connect to the AP again. If the network configuration page does not pop up after connecting to the AP, please enter 192.168.4.1 on the mobile browser to open it.</span></font></p><p style="font-family: 微软雅黑; overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word; margin-bottom: 0px; padding: 0px; -webkit-tap-highlight-color: rgba(0, 0, 0, 0); color: rgb(51, 51, 51); font-size: 14px;"><span style="overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word; font-size: 18px;"><br style="overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word;"></span></p><h2 name="】The second control method: Web control" id="】The second control method: Web control"><span style="overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word; font-size: 18px; color: rgb(255, 156, 0);">】The second control method: Web control</span></h2><p style="overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word; margin-bottom: 0px; padding: 0px; -webkit-tap-highlight-color: rgba(0, 0, 0, 0);"><font color="#333333" face="微软雅黑"><span style="font-size: 18px;">After successfully connecting to the Internet, enter the settings page, click WiFi, enter the WiFi page, scroll to the bottom to find the current connected IP address, and enter the IP address of this device in the computer browser to enter the web control page.</span></font></p><p style="font-family: 微软雅黑; overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word; margin-bottom: 0px; padding: 0px; -webkit-tap-highlight-color: rgba(0, 0, 0, 0); color: rgb(51, 51, 51); font-size: 14px;"><span style="overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word; font-size: 18px;"><br style="overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word;"></span></p><h2 name="】Operation of each function" id="】Operation of each function"><span style="overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word; font-size: 18px; color: rgb(255, 156, 0);">】Operation of each function</span></h2><p style="overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word; margin-bottom: 0px; padding: 0px; -webkit-tap-highlight-color: rgba(0, 0, 0, 0);"><font color="#333333" face="微软雅黑"><span style="font-size: 18px;">[] Clock: Displays the current time</span></font></p><p style="overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word; margin-bottom: 0px; padding: 0px; -webkit-tap-highlight-color: rgba(0, 0, 0, 0);"><font color="#333333" face="微软雅黑"><span style="font-size: 18px;"><br></span></font></p><p style="overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word; margin-bottom: 0px; padding: 0px; -webkit-tap-highlight-color: rgba(0, 0, 0, 0);"><font color="#333333" face="微软雅黑"><span style="font-size: 18px;">[] Weather: None</span></font></p><p style="overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word; margin-bottom: 0px; padding: 0px; -webkit-tap-highlight-color: rgba(0, 0, 0, 0);"><font color="#333333" face="微软雅黑"><span style="font-size: 18px;"><br></span></font></p><p style="overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word; margin-bottom: 0px; padding: 0px; -webkit-tap-highlight-color: rgba(0, 0, 0, 0);"><font color="#333333" face="微软雅黑"><span style="font-size: 18px;">[] MJPEG playback: Swipe left or right on the screen to switch to the next or previous file.</span></font></p><p style="overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word; margin-bottom: 0px; padding: 0px; -webkit-tap-highlight-color: rgba(0, 0, 0, 0);"><font color="#333333" face="微软雅黑"><span style="font-size: 18px;"><br></span></font></p><p style="overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word; margin-bottom: 0px; padding: 0px; -webkit-tap-highlight-color: rgba(0, 0, 0, 0);"><font color="#333333" face="微软雅黑"><span style="font-size: 18px;">[] Album: Swipe left or right on the screen to switch to the next or previous file.</span></font></p><p style="overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word; margin-bottom: 0px; padding: 0px; -webkit-tap-highlight-color: rgba(0, 0, 0, 0);"><font color="#333333" face="微软雅黑"><span style="font-size: 18px;"><br></span></font></p><p style="overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word; margin-bottom: 0px; padding: 0px; -webkit-tap-highlight-color: rgba(0, 0, 0, 0);"><font color="#333333" face="微软雅黑"><span style="font-size: 18px;">[] Music playback: Divided into playback page and menu/list page. By default, the menu/list page will automatically scan and list the mp3 files in the music directory on the TF card. Click the corresponding name to play and go to the playback page. Click anywhere on the screen on the playback page to display the menu/list page. If there is no action after 3 seconds, the menu/list page will be automatically hidden.</span></font></p><p style="overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word; margin-bottom: 0px; padding: 0px; -webkit-tap-highlight-color: rgba(0, 0, 0, 0);"><font color="#333333" face="微软雅黑"><span style="font-size: 18px;"><br></span></font></p><p style="overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word; margin-bottom: 0px; padding: 0px; -webkit-tap-highlight-color: rgba(0, 0, 0, 0);"><font color="#333333" face="微软雅黑"><span style="font-size: 18px;">[] Settings: All settings are performed on the settings page. In order to extend the life of the flash, the changes made on the settings page will be saved to the flash when exiting the settings page.</span></font></p><p style="font-family: 微软雅黑; overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word; margin-bottom: 0px; padding: 0px; -webkit-tap-highlight-color: rgba(0, 0, 0, 0); color: rgb(51, 51, 51); font-size: 14px;"><span style="overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word; font-size: 18px;"><br style="overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word;"></span></p><h2 name="】User Guide Detailed instructions for each function" id="】User Guide Detailed instructions for each function"><span style="overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word; font-size: 18px; color: rgb(255, 156, 0);">】User Guide Detailed instructions for each function</span></h2><p style="overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word; margin-bottom: 0px; padding: 0px; -webkit-tap-highlight-color: rgba(0, 0, 0, 0);"><font color="#333333" face="微软雅黑"><span style="font-size: 18px;">[] MP3 music playback function</span></font></p><p style="overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word; margin-bottom: 0px; padding: 0px; -webkit-tap-highlight-color: rgba(0, 0, 0, 0);"><font color="#333333" face="微软雅黑"><span style="font-size: 18px;">Put MP3 files with a sampling rate of 48000 or less and a speed of less than 320kbps into the music directory of the TF card (restart the device each time you insert the card back into the device after copying it, the same applies below).</span></font></p><p style="overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word; margin-bottom: 0px; padding: 0px; -webkit-tap-highlight-color: rgba(0, 0, 0, 0);"><font color="#333333" face="微软雅黑"><span style="font-size: 18px;"><br></span></font></p><p style="overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word; margin-bottom: 0px; padding: 0px; -webkit-tap-highlight-color: rgba(0, 0, 0, 0);"><font color="#333333" face="微软雅黑"><span style="font-size: 18px;">[] Electronic photo frame function</span></font></p><p style="overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word; margin-bottom: 0px; padding: 0px; -webkit-tap-highlight-color: rgba(0, 0, 0, 0);"><font color="#333333" face="微软雅黑"><span style="font-size: 18px;">Put a 320*480 JPEG file into the pic directory of the TF card.</span></font></p><p style="overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word; margin-bottom: 0px; padding: 0px; -webkit-tap-highlight-color: rgba(0, 0, 0, 0);"><font color="#333333" face="微软雅黑"><span style="font-size: 18px;"><br></span></font></p><p style="overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word; margin-bottom: 0px; padding: 0px; -webkit-tap-highlight-color: rgba(0, 0, 0, 0);"><font color="#333333" face="微软雅黑"><span style="font-size: 18px;">[] MJPEG playback function&nbsp;</span></font><a href="https://cdn-static.spotpear.com/uploads/picture/learn/ESP32/esp32-S3-1.8-touch/mjpeg-conversion-tool-2.0.zip" target="_blank" style="font-family: 微软雅黑; font-size: 18px; background-color: rgb(255, 255, 255); color: rgb(0, 0, 255); text-decoration-line: underline; outline: none;">mjpeg conversion tool download</a></p><p style="overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word; margin-bottom: 0px; padding: 0px; -webkit-tap-highlight-color: rgba(0, 0, 0, 0);"><font color="#333333" face="微软雅黑"><span style="font-size: 18px;">Use the mjpeg conversion tool to convert the video to be played into a 320*480 MJPEG file with an FPS of 25 and a video quality of 7, and copy the file to the mjpeg directory of the TF card.</span></font></p><p style="overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word; margin-bottom: 0px; padding: 0px; -webkit-tap-highlight-color: rgba(0, 0, 0, 0);"><font color="#333333" face="微软雅黑"><span style="font-size: 18px;"><br></span></font></p><p style="overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word; margin-bottom: 0px; padding: 0px; -webkit-tap-highlight-color: rgba(0, 0, 0, 0);"><font color="#333333" face="微软雅黑"><span style="font-size: 18px;">[] Real-time weather display function</span></font></p><p style="overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word; margin-bottom: 0px; padding: 0px; -webkit-tap-highlight-color: rgba(0, 0, 0, 0);"><font color="#333333" face="微软雅黑"><span style="font-size: 18px;">Configure the city code in the web page and use it. Enter the city name on the web page and click Save to automatically generate the city code. However, it takes time to refresh. After the screen exits the weather interface, enter the weather interface again. After the network refresh is successful, the corresponding city weather will be obtained.</span></font></p><p style="font-family: 微软雅黑; overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word; margin-bottom: 0px; padding: 0px; -webkit-tap-highlight-color: rgba(0, 0, 0, 0); color: rgb(51, 51, 51); font-size: 14px;"><img src="https://cdn-static.spotpear.com/uploads/picture/learn/ESP32/esp32-s3-touch-3.5/esp32-s3-touch-3.5-t19.jpg" style="width: 409px;"><span style="overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word; font-size: 18px;"><br style="overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word;"></span></p><p style="font-family: 微软雅黑; overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word; margin-bottom: 0px; padding: 0px; -webkit-tap-highlight-color: rgba(0, 0, 0, 0); color: rgb(51, 51, 51); font-size: 14px;"><span style="overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word; font-size: 18px;"><br style="overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word;"></span></p><p style="font-family: 微软雅黑; overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word; margin-bottom: 0px; padding: 0px; -webkit-tap-highlight-color: rgba(0, 0, 0, 0); color: rgb(51, 51, 51); font-size: 14px;"><br style="overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word;"></p><h1 name="【Environmental Installation】" id="【Environmental Installation】"><b style="overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word;"><span style="overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word; font-size: 26px; color: rgb(255, 156, 0);">【Environmental Installation】</span></b></h1><div style="font-family: 微软雅黑; overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word; margin: 0px; padding: 0px; -webkit-tap-highlight-color: rgba(0, 0, 0, 0); color: rgb(51, 51, 51); font-size: 14px;"><div style="overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word; margin: 0px; padding: 0px; -webkit-tap-highlight-color: rgba(0, 0, 0, 0);"><div style="overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word; margin: 0px; padding: 0px; -webkit-tap-highlight-color: rgba(0, 0, 0, 0);"><span style="font-size: 18px;">Programming the ESP32 with the Arduino IDE</span></div><div style="overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word; margin: 0px; padding: 0px; -webkit-tap-highlight-color: rgba(0, 0, 0, 0);"><span style="font-size: 18px;">An easy way to get started is to use the familiar Arduino IDE. While this is not necessarily the best environment for working with the ESP32, it has the advantage of being familiar with the application, so the learning curve is flattened.</span></div><div style="overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word; margin: 0px; padding: 0px; -webkit-tap-highlight-color: rgba(0, 0, 0, 0);"><span style="font-size: 18px;">We will be using the Arduino IDE for our experiments.</span></div></div><div style="overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word; margin: 0px; padding: 0px; -webkit-tap-highlight-color: rgba(0, 0, 0, 0);"><br style="overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word;"></div><h2 name="】Installing using Arduino IDE" id="】Installing using Arduino IDE"><span style="overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word; font-size: 18px; color: rgb(255, 156, 0);">】Installing using Arduino IDE</span></h2><div style="overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word; margin: 0px; padding: 0px; -webkit-tap-highlight-color: rgba(0, 0, 0, 0);"><span style="font-size: 18px;">We first need to install Arduino IDE version 1.8.19 (or higher), for example, Arduino is installed in "C/Programs(x86)/Arduino".</span></div><div style="overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word; margin: 0px; padding: 0px; -webkit-tap-highlight-color: rgba(0, 0, 0, 0);"><span style="overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word; font-size: 18px;"><span style="font-size: 18px;">Download version link</span>：</span><a href="https://downloads.arduino.cc/arduino-1.8.19-windows.exe" style="overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word; margin: 0px; padding: 0px; font-size: 16px; color: rgb(51, 51, 51); background-color: rgb(255, 255, 255);"><span style="overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word; font-size: 18px; color: rgb(0, 0, 255); text-decoration-line: underline;">https://downloads.arduino.cc/arduino-1.8.19-windows.exe</span></a><br></div><div style="overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word; margin: 0px; padding: 0px; -webkit-tap-highlight-color: rgba(0, 0, 0, 0);"><br style="overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word;"></div><h2 name="】This is how to install Arduino-ESP32 directly from the Arduino IDE." id="】This is how to install Arduino-ESP32 directly from the Arduino IDE."><span style="overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word; font-size: 18px; color: rgb(255, 156, 0);">】This is how to install Arduino-ESP32 directly from the Arduino IDE.</span></h2><div style="overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word; margin: 0px; padding: 0px; -webkit-tap-highlight-color: rgba(0, 0, 0, 0);"><div style="overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word; margin: 0px; padding: 0px; -webkit-tap-highlight-color: rgba(0, 0, 0, 0);"><div><span style="font-size: 18px; font-family: 微软雅黑; color: rgb(0, 0, 0);">Add Boards Manager Entry
+</span></div><div><span style="font-size: 18px; font-family: 微软雅黑; color: rgb(0, 0, 0);">Here is what you need to do to install the ESP32 boards into the Arduino IDE:
+</span></div><div><span style="font-size: 18px; font-family: 微软雅黑; color: rgb(0, 0, 0);">（1） Open the Arduino IDE.</span></div></div></div><div style="overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word; margin: 0px; padding: 0px; -webkit-tap-highlight-color: rgba(0, 0, 0, 0);"><img src="https://cdn-static.spotpear.com/uploads/picture/learn/ESP32/esp32-s3-touch-3.5/esp32-s3-touch-3.5-t1.jpg" style="width: 989px;"><br></div><div style="overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word; margin: 0px; padding: 0px; -webkit-tap-highlight-color: rgba(0, 0, 0, 0);"><br style="overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word;"></div><div style="overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word; margin: 0px; padding: 0px; -webkit-tap-highlight-color: rgba(0, 0, 0, 0);"><div><span style="font-size: 18px; font-family: 微软雅黑; color: rgb(0, 0, 0);">（2）Click on the File menu on the top menu bar. </span></div><div><span style="font-size: 18px; font-family: 微软雅黑; color: rgb(0, 0, 0);">（3）Click on the Preferences menu item. This will open a Preferences dialog box.</span></div></div><div style="overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word; margin: 0px; padding: 0px; -webkit-tap-highlight-color: rgba(0, 0, 0, 0);"><img src="https://cdn-static.spotpear.com/uploads/picture/learn/ESP32/esp32-s3-touch-3.5/esp32-s3-touch-3.5-t2.jpg" style="width: 895px;"><br></div><div style="overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word; margin: 0px; padding: 0px; -webkit-tap-highlight-color: rgba(0, 0, 0, 0);"><br style="overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word;"></div><div style="overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word; margin: 0px; padding: 0px; -webkit-tap-highlight-color: rgba(0, 0, 0, 0);"><div><span style="font-size: 18px; font-family: 微软雅黑; color: rgb(0, 0, 0);">（4）You should be on the Settings tab in the Preferences dialog box by default.</span></div><div><span style="font-size: 18px; font-family: 微软雅黑; color: rgb(0, 0, 0);"><br></span></div><div><span style="color: rgb(0, 0, 0); font-size: 18px;">（5）Look for the textbox labeled “Additional Boards Manager URLs”.</span></div><div><br></div><div><span style="font-size: 18px; font-family: 微软雅黑; color: rgb(0, 0, 0);">（6）If there is already text in this box add a coma at the end of it, then follow the next step.</span></div><div><span style="font-size: 18px; font-family: 微软雅黑; color: rgb(0, 0, 0);"><br></span></div><div><span style="font-size: 18px; font-family: 微软雅黑; color: rgb(0, 0, 0);"> </span></div><div><span style="font-size: 18px; font-family: 微软雅黑; color: rgb(0, 0, 0);">（7）Paste the following link into the text box ：
+</span></div><div><span style="font-size: 18px; font-family: 微软雅黑; color: rgb(0, 0, 0);">Stable release link:
+</span></div><div><span style="font-size: 18px; font-family: 微软雅黑; color: rgb(0, 0, 0);">https://raw.githubusercontent.com/espressif/arduino-esp32/gh-pages/package_esp32_index.json</span></div><div><span style="font-size: 18px; font-family: 微软雅黑; color: rgb(0, 0, 0);"><br></span></div><div><span style="font-size: 18px; font-family: 微软雅黑; color: rgb(0, 0, 0);">
+</span></div><div><span style="font-size: 18px; font-family: 微软雅黑; color: rgb(0, 0, 0);">Development release link:
+</span></div><div><span style="font-size: 18px; font-family: 微软雅黑; color: rgb(0, 0, 0);">https://raw.githubusercontent.com/espressif/arduino-esp32/gh-pages/package_esp32_dev_index.json</span></div><div><span style="font-size: 18px; font-family: 微软雅黑; color: rgb(0, 0, 0);"><br></span></div><div><span style="font-size: 18px; font-family: 微软雅黑; color: rgb(0, 0, 0);">
+</span></div><div><span style="font-size: 18px; font-family: 微软雅黑; color: rgb(0, 0, 0);">（8）Click the OK button to save the setting. </span></div><div><span style="font-size: 18px; font-family: 微软雅黑; color: rgb(0, 0, 0);">The textbox with the JSON link in it is illustrated here:</span></div></div><div style="overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word; margin: 0px; padding: 0px; -webkit-tap-highlight-color: rgba(0, 0, 0, 0);"><img src="https://cdn-static.spotpear.com/uploads/picture/learn/ESP32/esp32-s3-touch-3.5/esp32-s3-touch-3.5-t3.jpg" style="width: 891px;"><br></div><div style="overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word; margin: 0px; padding: 0px; -webkit-tap-highlight-color: rgba(0, 0, 0, 0);"><br style="overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word;"></div><div style="overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word; margin: 0px; padding: 0px; -webkit-tap-highlight-color: rgba(0, 0, 0, 0);"><div><span style="font-size: 18px; font-family: 微软雅黑; color: rgb(0, 0, 0);">(9) In the Arduino IDE click on the Tools menu on the top menu bar.</span></div><div><span style="font-size: 18px; font-family: 微软雅黑; color: rgb(0, 0, 0);"><br></span></div><div><span style="font-size: 18px; font-family: 微软雅黑; color: rgb(0, 0, 0);"> </span></div><div><span style="font-size: 18px; font-family: 微软雅黑; color: rgb(0, 0, 0);">(10) Scroll down to the Board: entry</span></div><div><span style="font-size: 18px; font-family: 微软雅黑; color: rgb(0, 0, 0);"><br></span></div><div><span style="font-size: 18px; font-family: 微软雅黑; color: rgb(0, 0, 0);">
+</span></div><div><span style="font-size: 18px; font-family: 微软雅黑; color: rgb(0, 0, 0);">(11) A submenu will open when you highlight the Board: entry.</span></div><div><span style="font-size: 18px; font-family: 微软雅黑; color: rgb(0, 0, 0);"><br></span></div><div><span style="font-size: 18px; font-family: 微软雅黑; color: rgb(0, 0, 0);"> </span></div><div><span style="font-size: 18px; font-family: 微软雅黑; color: rgb(0, 0, 0);">(12) At the top of the submenu is Boards Manager. Click on it to open the Boards Manager dialog box.</span></div><div><span style="font-size: 18px; font-family: 微软雅黑; color: rgb(0, 0, 0);"><br></span></div><div><span style="font-size: 18px; font-family: 微软雅黑; color: rgb(0, 0, 0);"> </span></div><div><span style="font-size: 18px; font-family: 微软雅黑; color: rgb(0, 0, 0);">(13)I n the search box in the Boards Manage</span><span style="color: rgb(0, 0, 0); font-family: 微软雅黑; font-size: 18px;">r enter “esp32”.</span><span style="color: rgb(0, 0, 0); font-family: 微软雅黑; font-size: 18px;">&nbsp;</span></div></div><div style="overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word; margin: 0px; padding: 0px; -webkit-tap-highlight-color: rgba(0, 0, 0, 0);"><img src="https://cdn-static.spotpear.com/uploads/picture/learn/ESP32/esp32-s3-touch-3.5/esp32-s3-touch-3.5-t4.jpg" style="width: 931px;"><br></div><div style="overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word; margin: 0px; padding: 0px; -webkit-tap-highlight-color: rgba(0, 0, 0, 0);"><br style="overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word;"></div><div style="overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word; margin: 0px; padding: 0px; -webkit-tap-highlight-color: rgba(0, 0, 0, 0);"><div><span style="font-size: 18px; font-family: 微软雅黑; color: rgb(0, 0, 0);">(14) You should see an entry for “esp32 by Espressif Systems”. Highlight this entry and click on the
+</span></div><div><span style="font-size: 18px; font-family: 微软雅黑; color: rgb(0, 0, 0);">Install button. </span></div><div><span style="font-size: 18px; font-family: 微软雅黑; color: rgb(0, 0, 0);">This will install the ESP32 boards into your Arduino IDE</span></div></div><div style="overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word; margin: 0px; padding: 0px; -webkit-tap-highlight-color: rgba(0, 0, 0, 0);"><img src="https://cdn-static.spotpear.com/uploads/picture/learn/ESP32/esp32-s3-touch-3.5/esp32-s3-touch-3.5-t5.jpg" style="width: 893px;"><br></div><div style="overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word; margin: 0px; padding: 0px; -webkit-tap-highlight-color: rgba(0, 0, 0, 0);"><br style="overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word;"></div><div style="overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word; margin: 0px; padding: 0px; -webkit-tap-highlight-color: rgba(0, 0, 0, 0);"><div><span style="font-size: 18px; font-family: 微软雅黑; color: rgb(0, 0, 0);">Once the installation completes, we need to select the correct board options for the "ESP32 Arduino" </span></div><div><span style="font-size: 18px; font-family: 微软雅黑; color: rgb(0, 0, 0);">board. In the board type, in the tools tab, we choose “ESP32S3 Dev Module”.</span></div></div><div style="overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word; margin: 0px; padding: 0px; -webkit-tap-highlight-color: rgba(0, 0, 0, 0);"><img src="https://cdn-static.spotpear.com/uploads/picture/learn/ESP32/esp32-s3-touch-3.5/esp32-s3-touch-3.5-t6.jpg" style="width: 919px;"><br></div><div style="overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word; margin: 0px; padding: 0px; -webkit-tap-highlight-color: rgba(0, 0, 0, 0);"><br style="overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word;"></div><div style="overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word; margin: 0px; padding: 0px; -webkit-tap-highlight-color: rgba(0, 0, 0, 0);"><img src="https://cdn-static.spotpear.com/uploads/picture/learn/ESP32/esp32-s3-touch-3.5/esp32-s3-touch-3.5-t7.jpg" style="width: 656px; height: 779.672px;"><br></div><div style="overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word; margin: 0px; padding: 0px; -webkit-tap-highlight-color: rgba(0, 0, 0, 0);"><br style="overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word;"></div><div style="overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word; margin: 0px; padding: 0px; -webkit-tap-highlight-color: rgba(0, 0, 0, 0);"><div><span style="font-size: 18px; font-family: 微软雅黑; color: rgb(0, 0, 0);">Set and In the programmer entry of the same tab, we choose “esptool”.</span></div></div><div style="overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word; margin: 0px; padding: 0px; -webkit-tap-highlight-color: rgba(0, 0, 0, 0);"><img src="https://cdn-static.spotpear.com/uploads/picture/learn/ESP32/esp32-s3-touch-3.5/esp32-s3-touch-3.5-t8.jpg" style="width: 900px;"><br></div><div style="overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word; margin: 0px; padding: 0px; -webkit-tap-highlight-color: rgba(0, 0, 0, 0);"><br style="overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word;"></div><div style="overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word; margin: 0px; padding: 0px; -webkit-tap-highlight-color: rgba(0, 0, 0, 0);"><div><span style="font-size: 18px; font-family: 微软雅黑; color: rgb(58, 58, 58);"><b>It’s important to note that after the code is uploaded, the device will start to run it. So, if we
+</b></span></div><div><span style="font-size: 18px; font-family: 微软雅黑; color: rgb(58, 58, 58);"><b>want to upload a new program, wee need to reset the power of the device, in order to
+</b></span></div><div><span style="font-size: 18px; font-family: 微软雅黑; color: rgb(58, 58, 58);"><b>guarantee that it enters flashing mode again。</b></span></div></div></div><p style="font-family: 微软雅黑; overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word; margin-bottom: 0px; padding: 0px; -webkit-tap-highlight-color: rgba(0, 0, 0, 0); color: rgb(51, 51, 51); font-size: 14px;"><br style="overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word;"></p><p style="font-family: 微软雅黑; overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word; margin-bottom: 0px; padding: 0px; -webkit-tap-highlight-color: rgba(0, 0, 0, 0); color: rgb(51, 51, 51); font-size: 14px;"><br style="overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word;"></p><h1 name="【Sample program usage】" id="【Sample program usage】"><b style="overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word;"><span style="overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word; font-size: 26px; color: rgb(255, 156, 0);">【Sample program usage】</span></b></h1><p style="overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word; margin-bottom: 0px; padding: 0px; -webkit-tap-highlight-color: rgba(0, 0, 0, 0);"><font face="微软雅黑"><span style="font-size: 18px;"><span style="color: rgb(51, 51, 51);">Currently, we only provide a preliminary explanation and introduction to the examples displayed on the screen. </span><a href="https://cdn-static.spotpear.com/uploads/picture/learn/ESP32/esp32-s3-touch-3.5/1-Demo.rar" target="_blank" style="color: rgb(0, 0, 255); text-decoration-line: underline;">Click to download the sample program,</a><span style="color: rgb(255, 255, 255);"><a href="https://cdn-static.spotpear.com/uploads/picture/learn/ESP32/esp32-s3-touch-3.5/Demo_Arduino.zip" target="_blank" style="">&nbsp;</a></span></span></font><span style="color: rgb(51, 51, 51); font-family: 微软雅黑; font-size: 18px;">&nbsp;</span><span style="color: rgb(51, 51, 51); font-family: 微软雅黑; font-size: 18px;">as shown in the figure:</span><br></p><p style="font-family: 微软雅黑; overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word; margin-bottom: 0px; padding: 0px; -webkit-tap-highlight-color: rgba(0, 0, 0, 0); color: rgb(51, 51, 51); font-size: 14px;"><img src="https://cdn-static.spotpear.com/uploads/picture/learn/ESP32/esp32-s3-touch-3.5/esp32-s3-touch-3.5-t11.jpg" style="width: 949px;"><br></p><p style="font-family: 微软雅黑; overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word; margin-bottom: 0px; padding: 0px; -webkit-tap-highlight-color: rgba(0, 0, 0, 0); color: rgb(51, 51, 51); font-size: 14px;"><br style="overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word;"></p><div><span style="font-size: 18px; font-family: 微软雅黑; color: rgb(58, 58, 58);">1. The ESP32 library version is V3.0.2.</span></div><p style="overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word; margin-bottom: 0px; padding: 0px; -webkit-tap-highlight-color: rgba(0, 0, 0, 0);"><font color="#333333" face="微软雅黑"><span style="font-size: 18px;"><br></span></font></p><p style="overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word; margin-bottom: 0px; padding: 0px; -webkit-tap-highlight-color: rgba(0, 0, 0, 0);"><font color="#333333" face="微软雅黑"><span style="font-size: 18px;">2. Copy the library in libraries to the Arduino library directory.&nbsp;</span></font><a href="https://spotpear.com/wiki/Arduino-check-library-path.html" target="_blank" style="background-color: rgb(255, 255, 255); color: rgb(0, 0, 255); text-decoration-line: underline; outline: none; font-family: 微软雅黑; font-size: 18px;">【Arduino-check-library-path】</a></p><p style="font-family: 微软雅黑; overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word; margin-bottom: 0px; padding: 0px; -webkit-tap-highlight-color: rgba(0, 0, 0, 0); color: rgb(51, 51, 51); font-size: 14px;"><img src="https://cdn-static.spotpear.com/uploads/picture/learn/ESP32/esp32-s3-touch-3.5/esp32-s3-touch-3.5-t15.jpg" style="width: 728px;"><span style="overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word; font-size: 18px;"><br style="overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word;"></span></p><p style="font-family: 微软雅黑; overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word; margin-bottom: 0px; padding: 0px; -webkit-tap-highlight-color: rgba(0, 0, 0, 0); color: rgb(51, 51, 51); font-size: 14px;"><span style="overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word; font-size: 18px;"><br style="overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word;"></span></p><div><span style="font-size: 18px; font-family: 微软雅黑; color: rgb(58, 58, 58);">3. MJPEG playback requires changing PSRAM speed to 120M, replacing the esp32s3 file</span></div><div><span style="font-size: 18px; font-family: 微软雅黑; color: rgb(58, 58, 58);">we provided with</span></div><div><span style="font-size: 18px; font-family: 微软雅黑; color: rgb(58, 58, 58);">C:\Users\Username\AppData\Local\Arduino15\packages\esp32\tools\esp32-arduino-libs\id</span></div><div><span style="font-size: 18px; font-family: 微软雅黑; color: rgb(58, 58, 58);">f-release_v5.1-bd2b9390ef\esp32s3.</span></div><p style="font-family: 微软雅黑; overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word; margin-bottom: 0px; padding: 0px; -webkit-tap-highlight-color: rgba(0, 0, 0, 0); color: rgb(51, 51, 51); font-size: 14px;"><img src="https://cdn-static.spotpear.com/uploads/picture/learn/ESP32/esp32-s3-touch-3.5/esp32-s3-touch-3.5-t18.jpg" style="width: 799px;"><span style="overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word; font-size: 18px;"><br style="overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word;"></span></p><p style="font-family: 微软雅黑; overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word; margin-bottom: 0px; padding: 0px; -webkit-tap-highlight-color: rgba(0, 0, 0, 0); color: rgb(51, 51, 51); font-size: 14px;"><span style="overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word; font-size: 18px;"><br style="overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word;"></span></p><div><span style="font-size: 18px; font-family: 微软雅黑; color: rgb(58, 58, 58);">4. DEMO_PIC</span><span style="font-size: 18px; font-family: 微软雅黑; color: rgb(58, 58, 58);">、</span><span style="font-size: 18px; font-family: 微软雅黑; color: rgb(58, 58, 58);">DEMO_MJPEG</span><span style="font-size: 18px; font-family: 微软雅黑; color: rgb(58, 58, 58);">、</span><span style="font-size: 18px; font-family: 微软雅黑; color: rgb(58, 58, 58);">DEMO_MP3</span><span style="font-size: 18px; font-family: 微软雅黑; color: rgb(58, 58, 58);">，</span><span style="font-size: 18px; font-family: 微软雅黑; color: rgb(58, 58, 58);">These three sample tests must be inserted</span></div><div><span style="font-size: 18px; font-family: 微软雅黑; color: rgb(58, 58, 58);">with a TF card.</span></div><div><span style="font-size: 18px; font-family: 微软雅黑; color: rgb(58, 58, 58);">Without a TF card, the screen will go black. The card needs to have corresponding files,The</span></div><div><span style="font-size: 18px; font-family: 微软雅黑; color: rgb(58, 58, 58);">file names are pic, mjpeg, and music,</span></div><div><span style="font-size: 18px; font-family: 微软雅黑; color: rgb(58, 58, 58);">or you can directly copy the files we provide to the TF card.</span></div><p style="font-family: 微软雅黑; overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word; margin-bottom: 0px; padding: 0px; -webkit-tap-highlight-color: rgba(0, 0, 0, 0); color: rgb(51, 51, 51); font-size: 14px;"><br style="overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word;"></p><p style="overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word; margin-bottom: 0px; padding: 0px; -webkit-tap-highlight-color: rgba(0, 0, 0, 0);"><font color="#333333" face="微软雅黑"><span style="font-size: 18px;">About the use of touch and LVGL</span></font></p><p style="overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word; margin-bottom: 0px; padding: 0px; -webkit-tap-highlight-color: rgba(0, 0, 0, 0);"><font color="#333333" face="微软雅黑"><span style="font-size: 18px;">Select DEMO_LVGL example</span></font></p><p style="font-family: 微软雅黑; overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word; margin-bottom: 0px; padding: 0px; -webkit-tap-highlight-color: rgba(0, 0, 0, 0); color: rgb(51, 51, 51); font-size: 14px;"><img src="https://cdn-static.spotpear.com/uploads/picture/learn/ESP32/esp32-s3-touch-3.5/esp32-s3-touch-3.5-t12.jpg" style="width: 926px;"><br></p><p style="font-family: 微软雅黑; overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word; margin-bottom: 0px; padding: 0px; -webkit-tap-highlight-color: rgba(0, 0, 0, 0); color: rgb(51, 51, 51); font-size: 14px;"><br style="overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word;"></p><p style="overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word; margin-bottom: 0px; padding: 0px; -webkit-tap-highlight-color: rgba(0, 0, 0, 0);"><font color="#333333" face="微软雅黑"><span style="font-size: 18px;">Download the required library file LVGL library</span></font></p><p style="overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word; margin-bottom: 0px; padding: 0px; -webkit-tap-highlight-color: rgba(0, 0, 0, 0);"><img src="https://cdn-static.spotpear.com/uploads/picture/learn/ESP32/esp32-s3-touch-3.5/esp32-s3-touch-3.5-t13.jpg" style="width: 930px;"><font color="#333333" face="微软雅黑"><span style="font-size: 18px;"><br></span></font><br></p><div><span style="font-size: 18px; font-family: 微软雅黑;">After compiling, you can run LVGL and touch normally</span></div><p style="font-family: 微软雅黑; overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word; margin-bottom: 0px; padding: 0px; -webkit-tap-highlight-color: rgba(0, 0, 0, 0); color: rgb(51, 51, 51); font-size: 14px;"><br style="overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word;"></p><h1 name="【Resource】" id="【Resource】"><b style="overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word;"><span style="overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word; font-size: 26px; color: rgb(255, 156, 0);">【Resource】</span></b></h1><p style="font-family: 微软雅黑; overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word; margin-bottom: 0px; padding: 0px; -webkit-tap-highlight-color: rgba(0, 0, 0, 0); color: rgb(51, 51, 51); font-size: 14px; line-height: 1.5;"><a href="https://cdn-static.spotpear.com/uploads/picture/learn/ESP32/esp32-s3-touch-3.5/1-Demo.rar" target="_blank" style="overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word; margin: 0px; padding: 0px; font-size: 16px; color: rgb(51, 51, 51);"><span style="overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word; font-size: 18px; color: rgb(0, 0, 255); text-decoration-line: underline;">Demo_download</span></a></p><p style="font-family: 微软雅黑; overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word; margin-bottom: 0px; padding: 0px; -webkit-tap-highlight-color: rgba(0, 0, 0, 0); color: rgb(51, 51, 51); font-size: 14px; line-height: 1.5;"><a href="https://cdn.static.spotpear.cn/uploads/picture/learn/ESP32/esp32-s3-touch-3.5/4-Driver_IC_Data_Sheet.zip" target="_blank" style="overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word; margin: 0px; padding: 0px; font-size: 16px; color: rgb(51, 51, 51);"></a><a href="https://cdn-static.spotpear.com/uploads/picture/learn/ESP32/esp32-s3-touch-3.5/4-Driver_IC_Data_Sheet.zip" target="_blank" style="overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word; margin: 0px; padding: 0px; font-size: 16px; color: rgb(51, 51, 51); background-color: rgb(255, 255, 255);"><span style="overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word; font-size: 18px; color: rgb(0, 0, 255); text-decoration-line: underline;">Datasheet_download</span></a><span style="overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word; font-size: 18px; color: rgb(0, 0, 255); text-decoration-line: underline;"><br style="overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word;"></span></p><p style="font-family: 微软雅黑; overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word; margin-bottom: 0px; padding: 0px; -webkit-tap-highlight-color: rgba(0, 0, 0, 0); color: rgb(51, 51, 51); font-size: 14px; line-height: 1.5;"><a href="https://cdn-static.spotpear.com/uploads/picture/learn/ESP32/esp32-s3-touch-3.5/7-Character&amp;Picture_Molding_Tool.zip" target="_blank" style="overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word; margin: 0px; padding: 0px; font-size: 16px; color: rgb(51, 51, 51);"><span style="overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word; font-size: 18px; color: rgb(0, 0, 255); text-decoration-line: underline;">tools_dwnload</span></a></p><p style="font-family: 微软雅黑; overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word; margin-bottom: 0px; padding: 0px; -webkit-tap-highlight-color: rgba(0, 0, 0, 0); color: rgb(51, 51, 51); font-size: 14px; line-height: 1.5;"><a href="https://cdn-static.spotpear.com/uploads/picture/learn/ESP32/esp32-s3-touch-3.5/5-IO-pin-distribution.zip" target="_blank" style="overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word; margin: 0px; padding: 0px; font-size: 16px; color: rgb(51, 51, 51);"><span style="overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word; font-size: 18px; color: rgb(0, 0, 255); text-decoration-line: underline;">Schematic_download</span></a></p><p style="font-family: 微软雅黑; overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word; margin-bottom: 0px; padding: 0px; -webkit-tap-highlight-color: rgba(0, 0, 0, 0); color: rgb(51, 51, 51); font-size: 14px; line-height: 1.5;"><a href="https://cdn-static.spotpear.com/uploads/picture/learn/ESP32/esp32-s3-touch-3.5/8-Burn-operation-new.rar" target="_blank" style="background-color: rgb(255, 255, 255); font-family: &quot;Source Sans Pro&quot;, &quot;Helvetica Neue&quot;, Helvetica, Arial, sans-serif; font-size: 13px; outline: none;"><span style="font-size: 18px; color: rgb(0, 0, 255); text-decoration-line: underline;">Burn tool</span></a><br style="overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word;"></p><p style="font-family: 微软雅黑; overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word; margin-bottom: 0px; padding: 0px; -webkit-tap-highlight-color: rgba(0, 0, 0, 0); color: rgb(51, 51, 51); font-size: 14px;"><br style="overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word;"></p><h1 name="【Restore factory firmware】" id="【Restore factory firmware】"><span style="overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word; color: rgb(255, 156, 0); font-size: 26px; font-weight: 700;">【Restore factory firmware】</span></h1><h2 name="】Firmware Download" id="】Firmware Download"><span style="overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word; font-size: 18px; color: rgb(255, 156, 0);">】Firmware Download</span></h2><p style="font-family: 微软雅黑; overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word; margin-bottom: 0px; padding: 0px; -webkit-tap-highlight-color: rgba(0, 0, 0, 0); color: rgb(51, 51, 51); font-size: 14px;"><a href="https://cdn-static.spotpear.com/uploads/picture/learn/ESP32/esp32-s3-touch-3.5/JC3248W535C_I_Y_EN-80M.bin" target="_blank" style="background-color: rgb(255, 255, 255); font-family: &quot;Source Sans Pro&quot;, &quot;Helvetica Neue&quot;, Helvetica, Arial, sans-serif; font-size: 13px;"><span style="font-size: 18px; color: rgb(0, 0, 255); text-decoration-line: underline;">Factory firmware download</span></a><br></p><p style="font-family: 微软雅黑; overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word; margin-bottom: 0px; padding: 0px; -webkit-tap-highlight-color: rgba(0, 0, 0, 0); color: rgb(51, 51, 51); font-size: 14px;"><br style="overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word;"></p><h2 name="】Download and open the burning software" id="】Download and open the burning software"><span style="overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word; font-size: 18px; color: rgb(255, 156, 0);">】Download and open the burning software</span></h2><p style="font-family: 微软雅黑; overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word; margin-bottom: 0px; padding: 0px; -webkit-tap-highlight-color: rgba(0, 0, 0, 0); color: rgb(51, 51, 51); font-size: 14px;"><a href="https://cdn-static.spotpear.com/uploads/picture/learn/ESP32/esp32-s3-touch-3.5/8-Burn-operation-new.rar" target="_blank" style="background-color: rgb(255, 255, 255); font-family: &quot;Source Sans Pro&quot;, &quot;Helvetica Neue&quot;, Helvetica, Arial, sans-serif; font-size: 13px; outline: none;"><span style="font-size: 18px; color: rgb(0, 0, 255); text-decoration-line: underline;">Burn tool</span></a><br style="overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word;"></p><p style="font-family: 微软雅黑; overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word; margin-bottom: 0px; padding: 0px; -webkit-tap-highlight-color: rgba(0, 0, 0, 0); color: rgb(51, 51, 51); font-size: 14px;"><img src="https://cdn-static.spotpear.com/uploads/picture/learn/ESP32/esp32-S3-1.8-touch/esp32-s3-1.8-t5.jpg" style="color: rgb(0, 0, 0); font-family: &quot;Source Sans Pro&quot;, &quot;Helvetica Neue&quot;, Helvetica, Arial, sans-serif; font-size: 13px; width: 531px;"><br style="overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word;"></p><h2 name="】How to use" id="】How to use"><span style="overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word; font-size: 18px; color: rgb(255, 156, 0);">】How to use</span></h2><p style="font-family: 微软雅黑; overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word; margin-bottom: 0px; padding: 0px; -webkit-tap-highlight-color: rgba(0, 0, 0, 0); color: rgb(51, 51, 51); font-size: 14px;"><span style="overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word; font-size: 18px;"><img src="https://cdn-static.spotpear.com/uploads/picture/learn/ESP32/esp32-S3-1.8-touch/esp32-s3-1.8-t4.jpg" style="color: rgb(0, 0, 0); font-family: &quot;Source Sans Pro&quot;, &quot;Helvetica Neue&quot;, Helvetica, Arial, sans-serif; font-size: 13px; width: 190px;"><br style="overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word;"></span></p><p style="font-family: 微软雅黑; overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word; margin-bottom: 0px; padding: 0px; -webkit-tap-highlight-color: rgba(0, 0, 0, 0); color: rgb(51, 51, 51); font-size: 14px;"><span style="overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word; font-size: 18px;">Just burn the factory firmware, as shown in the picture</span></p><p style="font-family: 微软雅黑; overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word; margin-bottom: 0px; padding: 0px; -webkit-tap-highlight-color: rgba(0, 0, 0, 0); color: rgb(51, 51, 51); font-size: 14px;"><img src="https://cdn-static.spotpear.com/uploads/picture/learn/ESP32/esp32-s3-touch-3.5/esp32-s3-touch-3.5-t14.jpg" style="width: 505px;"><span style="overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word; font-size: 18px;"><br style="overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word;"></span></p><p style="overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word; margin-bottom: 0px; padding: 0px; -webkit-tap-highlight-color: rgba(0, 0, 0, 0);"><font color="#333333" face="微软雅黑"><span style="font-size: 18px;">If the following effect appears, it means the burning is successful and you can power on again.</span></font><img src="https://cdn-static.spotpear.com/uploads/picture/learn/ESP32/esp32-S3-1.8-touch/3.png" style="width: 599px;"><br></p><p style="font-family: 微软雅黑; overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word; margin-bottom: 0px; padding: 0px; -webkit-tap-highlight-color: rgba(0, 0, 0, 0); color: rgb(51, 51, 51); font-size: 14px;"><br style="overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word;"></p><p style="font-family: 微软雅黑; overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word; margin-bottom: 0px; padding: 0px; -webkit-tap-highlight-color: rgba(0, 0, 0, 0); color: rgb(51, 51, 51); font-size: 14px;"><br style="overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word;"></p><h1 name="【After-sales】" id="【After-sales】"><b style="overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word;"><span style="overflow-wrap: break-word; scroll-behavior: smooth; word-break: break-word; font-size: 26px; color: rgb(255, 156, 0);">【After-sales】</span></b></h1><p><span style="font-family: 微软雅黑; font-size: 18px;">Monday-Friday (9:30-6:30) Saturday (9:30-5:30)</span></p><p><span style="font-family: 微软雅黑; font-size: 18px;">Mobile: +86&nbsp; 13434470212</span></p><p><span style="font-family: 微软雅黑; font-size: 18px;">Email:&nbsp;</span><span style="font-family: 微软雅黑; font-size: 18px;">services01</span><span style="font-family: 微软雅黑; font-size: 18px;">@spotpear.com</span></p>                    </div>
+
+                    <div attr-id="2" class="detail_left_content rich_text" style="display: none;">
+                                            </div>
+                    
+                    <div attr-id="3" class="detail_left_content rich_text" style="display: none;">
+                                            </div>
+
+                    <div attr-id="4" class="detail_left_content rich_text" style="display: none;">
+                                            </div>
+
+                    <div style="padding: 0 10px; padding-bottom: 10px;">
+                                                        <span class="tag_label">TAG：</span>
+                                                                <span class="stag"><a href="/index/study/detail/id/1218.html">Raspberry Pi 5 ABS Case</a></span>
+                                                                <span class="stag"><a href="/wiki/NanoCluster-Basic-Package-Application-Development.html">Sipeed NanoCluster Mini Cluster Board mini data center For Raspberry Pi CM45 / Computer /LM3H /M4N</a></span>
+                                                                <span class="stag"><a href="/index/study/detail/id/1135.html">Raspberry Pi MLX90640</a></span>
+                                                                <span class="stag"><a href="/wiki/TOF-Time-of-Flight-Range-Sensor-Mini-Radar-UART-RS485.html">Mini TOF Time-of-Flight Laser Ranging Radar Sensor Compatible RS485 with Arduino Raspberry Pi ESP32 and Pico</a></span>
+                                                                <span class="stag"><a href="/index/study/detail/id/1226.html">Camera</a></span>
+                                                                <span class="stag"><a href="/index/study/detail/id/1154.html">Raspberry Pi display</a></span>
+                                                                <span class="stag"><a href="/index/study/detail/id/1153.html">ESP32 C3</a></span>
+                                                                <span class="stag"><a href="/wiki/Raspberry-Pi-3.5-inch-LCD-H-DSI-MIPI-480x800-Display-Capacitive-Touchscreen.html">Raspberry Pi 3.5 inch DSI Display MIPI LCD (H) Capacitive TouchScreen 480x800</a></span>
+                                                                <span class="stag"><a href="/wiki/ESP32-S3-4-inch-LCD-Touchscreen-Display-SHT20-Temperature-Humidity-480x480-RS485-Relay-ST7701-FT6336U-GT911-86-TVbox.html">ESP32-S3 Development Board 4 inch LCD TouchScreen Display 480x480 RS485 /SHT20 /Relay For Arduino LVGL 86 TVbox</a></span>
+                                                                <span class="stag"><a href="/index/study/detail/id/1182.html">64MP Camera</a></span>
+                                                                <span class="stag"><a href="/wiki/ESP32-S3-3.5-inch-LCD-Captive-TouchScreen-Display-480x320-Tablet-MP3-Video-Weather-Clock.html">ESP32 S3 3.5 inch LCD Development Board 480x320 Display Capacitive TouchScreen Tablet /MP3 Video /Weather Clock LVGL For Arduino</a></span>
+                                                                <span class="stag"><a href="/wiki/ESP32-S3-1.3-inch-LCD-ST7789-240x240-3D-Display-Transparent-Screen-Refractive-Prism-Mini-TV.html">ESP32 S3 LCD 1.3 inch Holographic Display Screen 1.3inch 3D Transparent Refractive Prism Mini TV For Arduino</a></span>
+                                                                <span class="stag"><a href="/wiki/Industrial-Isolated-UART-4CH-RS485-POE-ETH-B-RJ45.html">Industrial Isolated 4CH RS485 TO POE ETH (B) RJ45 Converter UART For Modbus</a></span>
+                                                                <span class="stag"><a href="/index/study/detail/id/1172.html">Jetson Nano</a></span>
+                                                                <span class="stag"><a href="/wiki/Raspberry-Pi-IMX283-20.3MP-Large-Sensor-Format.html">Raspberry Pi Large-Format Camera 20.3MP IMX283 Compatible With C/CS-mount lenses</a></span>
+                                                                <span class="stag"><a href="/index/study/detail/id/1152.html">ESP32 C3</a></span>
+                                                                <span class="stag"><a href="/index/study/detail/id/1215.html">ADXL354BEZ</a></span>
+                                                                <span class="stag"><a href="/wiki/4.26inch-e-Paper-800x480-B_W-User-Guide.html">SPI Communication</a></span>
+                                                                <span class="stag"><a href="/wiki/Raspberry Pi Pico RP2040 Camera Bevelopment Board with 1.14inch ST7789 LCD And Buzzer Tutorial Information Wiki Program Code User Guide SpotPear.html">Raspberry Pi Pico Buzzer</a></span>
+                                                                <span class="stag"><a href="/index/study/detail/id/1215.html">ADXL356BEZ</a></span>
+                                                        </div>
+                </div>
+                <div class="mobile_line"></div>
+ 
+                               <div class="study_detail_right">
+                    <div class="study_detail_right_box" style="display: flex;border: #d9d9d9 1.5px solid;">
+                        <div class="study_detail_right_product_img" style="flex: 1;">
+                            <a href="/shop/ESP32-S3-3.5-inch-LCD-Captive-TouchScreen-Display-480x320-Tablet-MP3-Video-Weather-Clock.html" target="_blank">
+                                <img src="https://cdn-static.spotpear.com/uploads/picture/product/esp32/JC3248W535/JC3248W535-01-250.jpg" width="140" height="140" alt="">
+                            </a>
+                        </div>
+                        <div class="study_detail_right_product_desc" style="flex: 1;">
+                            <a href="/shop/ESP32-S3-3.5-inch-LCD-Captive-TouchScreen-Display-480x320-Tablet-MP3-Video-Weather-Clock.html" target="_blank">
+                                <div style="display: flex; flex-direction: column; justify-content: center; height: 140px;">
+                                    <div class="detail_right_text">
+                                        <div>Price：</div>
+                                        <div class="red yc">20.99</div>
+                                    </div>
+                    
+                                                                        <div class="detail_right_text">
+                                        <div>Model：</div>
+                                        <div class="yc">JC3248W535</div>
+                                    </div>
+                                                                        <div class="detail_right_text">
+                                        <div>Brand：</div>
+                                        <div class="yc">SpotPear</div>
+                                    </div>
+                                                                        <div class="detail_right_text">
+                                        <div>SKU：</div>
+                                        <div class="yc">0101635</div>
+                                    </div>
+                                                                    </div>
+                            </a>
+                        </div>                   
+                    
+                    </div>
+
+                    <div class="study_detail_right_text_box">
+                        <div class="detail_right_text">
+                            <a href="/shop/ESP32-S3-3.5-inch-LCD-Captive-TouchScreen-Display-480x320-Tablet-MP3-Video-Weather-Clock.html"
+                                target="_blank">
+    
+                                <h3
+                                    style="margin: 5px 0;width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
+                                    ESP32 S3 3.5 inch LCD Development Board 480x320 Display Capacitive TouchScreen Tablet /MP3 Video /Clock LVGL For Arduino                                </h3>
+                            </a>
+                        </div>
+
+                                                <hr>
+                        <div>
+                            <h3><b>[Tutorial Navigation]</b></h3>
+                        </div>
+                        
+                        <div class="detail_right_text">
+                            <ul class="article-directory"><li><a href="#【Tutorial】">【Tutorial】</a></li><ul class="article-directory"><li><a href="#】Distribution Network">】Distribution Network</a></li><li><a href="#】The second control method: Web control">】The second control method: Web control</a></li><li><a href="#】Operation of each function">】Operation of each function</a></li><li><a href="#】User Guide Detailed instructions for each function">】User Guide Detailed instructions for each function</a></li></ul><li><a href="#【Environmental Installation】">【Environmental Installation】</a></li><ul class="article-directory"><li><a href="#】Installing using Arduino IDE">】Installing using Arduino IDE</a></li><li><a href="#】This is how to install Arduino-ESP32 directly from the Arduino IDE.">】This is how to install Arduino-ESP32 directly from the Arduino IDE.</a></li></ul><li><a href="#【Sample program usage】">【Sample program usage】</a></li><li><a href="#【Resource】">【Resource】</a></li><li><a href="#【Restore factory firmware】">【Restore factory firmware】</a></li><ul class="article-directory"><li><a href="#】Firmware Download">】Firmware Download</a></li><li><a href="#】Download and open the burning software">】Download and open the burning software</a></li><li><a href="#】How to use">】How to use</a></li></ul><li><a href="#【After-sales】">【After-sales】</a></li></ul>                        </div>
+                                            </div>
+                </div>
+                
+                               
+                    
+                
+               
+            </div>
+        </div>
+    </div>
+</div>
+
+</div>
+<div class="footer">
+    <div class="footer_body">
+        <div class="footer_body_left">
+            <ul>
+                                <li >
+                    <a href="/index/product/new.html" >NEW</a>
+                </li>
+                                <li >
+                    <a href="/index/product/index.html" >PRODUCTS</a>
+                </li>
+                                <li class="active">
+                    <a href="/index/study/index.html" >ARTICLES</a>
+                </li>
+                                <li >
+                    <a href="/index/about_us/index.html" >ABOUT US</a>
+                </li>
+                                <li >
+                    <a href="/index/contact/index.html" >CONTACT US</a>
+                </li>
+                                <li >
+                    <a href="/index/pay/index.html" >SHOP</a>
+                </li>
+                            </ul>
+            <div class="beian">©Copyright 2015 Berlinger Haus | All Rights Reserved</div>
+        </div>
+        <div class="footer_body_right">
+            <div class="row">Address：Rm401, building 4, Enlai industrial city, Nankang Road, Danzhutou community, Nanwan street, Longgang District, Shenzhen</div>
+            <!-- <div class="row">Phone：</div> -->
+            <div class="row">Email：tech-support@spotpear.com        (Only tech support .Order see 'CONTACT US' at our web )</div>
+        </div>
+    </div>
+</div>
+
+<script type="text/javascript" src="https://static.spotpear.com/static/index/js/jquery.min.js"></script>
+<script type="text/javascript" src="https://static.spotpear.com/static/index/js/axios.min.js"></script>
+<script type="text/javascript" src="https://static.spotpear.com/static/index/js/fun.js"></script>
+<script type="text/javascript" src="https://static.spotpear.com/static/index/js/index.js"></script>
+<script charset="UTF-8" id="LA_COLLECT" src="//sdk.51.la/js-sdk-pro.min.js?id=K0qS1Mf3niJRHxnS&ck=K0qS1Mf3niJRHxnS&autoTrack=true"></script>
+
+</body>
+<script src="https://static.spotpear.com/static/index/js/jquery.min.js"></script>
+<script src="https://static.spotpear.com/static/index/js/layui/layui.js"></script>
+<script src="https://static.spotpear.com/static/index/js/index.js"></script>
+
+</html>
