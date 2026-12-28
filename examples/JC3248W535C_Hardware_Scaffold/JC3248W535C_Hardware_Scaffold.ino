@@ -15,29 +15,28 @@
 #include <time.h>
 
 namespace BoardPins {
-constexpr int8_t backlight = 1;
-constexpr int8_t batterySense = 5;
+  constexpr int8_t backlight = 1;
+  constexpr int8_t batterySense = 5;
 
-constexpr int8_t touchSda = 4;
-constexpr int8_t touchScl = 8;
+  constexpr int8_t touchSda = 4;
+  constexpr int8_t touchScl = 8;
 
-constexpr int8_t lcdCs = 45;
-constexpr int8_t lcdSck = 47;
-constexpr int8_t lcdD0 = 21;
-constexpr int8_t lcdD1 = 48;
-constexpr int8_t lcdD2 = 40;
-constexpr int8_t lcdD3 = 39;
+  constexpr int8_t lcdCs = 45;
+  constexpr int8_t lcdSck = 47;
+  constexpr int8_t lcdD0 = 21;
+  constexpr int8_t lcdD1 = 48;
+  constexpr int8_t lcdD2 = 40;
+  constexpr int8_t lcdD3 = 39;
 
-constexpr int8_t sdCmd = 11;
-constexpr int8_t sdClk = 12;
-constexpr int8_t sdD0 = 13;
+  constexpr int8_t sdCmd = 11;
+  constexpr int8_t sdClk = 12;
+  constexpr int8_t sdD0 = 13;
 
-constexpr int8_t speakerBclk = 42;
-constexpr int8_t speakerLrclk = 2;
-constexpr int8_t speakerData = 41;
+  constexpr int8_t speakerBclk = 42;
+  constexpr int8_t speakerLrclk = 2;
+  constexpr int8_t speakerData = 41;
 }
 
-namespace {
 constexpr uint8_t touchAddress = 0x3B;
 constexpr uint16_t panelWidth = 320;
 constexpr uint16_t panelHeight = 480;
@@ -547,8 +546,7 @@ void initializeWifi() {
   }
 
   WifiCredentialRecord savedCredentials = {};
-  if (wifiPreferences.getBytes("credentials", &savedCredentials, sizeof(savedCredentials)) != sizeof(savedCredentials) || savedCredentials.ssid[0] == '\0' || memchr(savedCredentials.ssid, '\0', sizeof(savedCredentials.ssid)) == nullptr ||
-      memchr(savedCredentials.password, '\0', sizeof(savedCredentials.password)) == nullptr) {
+  if (wifiPreferences.getBytes("credentials", &savedCredentials, sizeof(savedCredentials)) != sizeof(savedCredentials) || savedCredentials.ssid[0] == '\0' || memchr(savedCredentials.ssid, '\0', sizeof(savedCredentials.ssid)) == nullptr || memchr(savedCredentials.password, '\0', sizeof(savedCredentials.password)) == nullptr) {
     Serial.println("Saved Wi-Fi settings could not be read.");
     setStatus(wifiStatusLabel, "Saved settings are unreadable. Scan to set up Wi-Fi again.");
     return;
@@ -912,7 +910,6 @@ void serviceWifi() {
     lastWifiRetry = millis();
     WiFi.reconnect();
   }
-}
 }
 
 void setup() {
